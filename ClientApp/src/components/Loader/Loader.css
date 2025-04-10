@@ -1,0 +1,29 @@
+.loadingState {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.loadingState .loading {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 10px solid #2187ed;
+    border-top-color: #0c3866;
+    animation: loading 1s linear infinite;
+}
+
+@keyframes loading {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/*# sourceMappingURL=Loader.css.map */
