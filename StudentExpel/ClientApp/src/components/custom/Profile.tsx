@@ -1,56 +1,153 @@
-﻿import React, {useState} from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import * as echarts from 'echarts';
-import {Route} from "@/routes/profile/$index.tsx";
-import {useFileStore} from "@/stores/fileStore.ts";
+import { Route } from "@/routes/profile/$index.tsx";
+import { useFileStore } from "@/stores/fileStore.ts";
 import MlService from "@/API/MlService.ts";
 
-interface Prediction {
-    id: number;
-    firstName: string;
-    lastName: string;
-    dateOfBirth: string;
-    expelled: string;
-    score: number[];
-}
-
 const Profile: React.FC = () => {
-
     const { index } = Route.useParams();
-    const file = useFileStore((state) => state.file);
-    const [prediction, setPrediction] = useState<Prediction>(null);
-    const dropoutProbability = prediction?.expelled === 'Dropout'
-        ? (prediction?.score[0] * 100).toFixed(1)
-        : (100 - prediction?.score[1] * 100).toFixed(1);
-    const riskCategory = 
-        dropoutProbability > 10 && dropoutProbability <= 30 ? 'Low' :
-            dropoutProbability > 30 && dropoutProbability <= 70 ? 'Moderate' : 
-                dropoutProbability > 70 && dropoutProbability <= 100 ? 'High' :
-            'Very low';
-    
-    // Student data
-    const studentData = {
-        name: `${prediction?.firstName} ${prediction?.lastName} `,
-        id: "XWEWADSASD3",
-        gpa: 2.1,
-        attendance: 65,
-        familyIncome: "Low",
-        gender: "Male",
-        extracurricular: "None",
-        previousPerformance: "Below Average",
-        distanceFromCampus: "Far",
-        mentalHealthStatus: "Concerning",
-    };
+    const file = useFileStore(state => state.file);
 
+    const [prediction, setPrediction] = useState<Prediction | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    const score = prediction?.score[1] ? prediction.score[1] * 100 : 0;
+
+    const dropoutProbability = score.toFixed(1);
+
+    const riskCategory = score > 70 ? 'High' : score > 30 ? 'Moderate' : score > 10 ? 'Low' : 'Very Low';
+
+    const fetchPrediction = useCallback(async () => {
+        if (!file) return;
+        try {
+            setLoading(true);
+            const response = await MlService.predictOne(file, +index);
+            setPrediction(response);
+
+
+        } catch (err) {
+            console.error('Prediction fetch failed', err);
+        } finally {
+            setLoading(false);
+            console.log(prediction)
+        }
+    }, [file, index]);
+
+    const initRadarChart = useCallback(() => {
+        const chartDom = document.getElementById('radar-chart');
+        if (!chartDom || !prediction) return;
+        const myChart = echarts.init(chartDom);
+
+        const option = {
+            animation: false,
+            radar: {
+                indicator: [
+                    { name: 'GPA', max: 4 },
+                    { name: 'Attendance', max: 100 },
+                    { name: 'Family Income', max: 3 },
+                    { name: 'Mental Health', max: 3 },
+                    { name: 'Distance from Campus', max: 3 },
+                    { name: 'Extracurricular', max: 5 },
+                ],
+                splitArea: {
+                    areaStyle: {
+                        color: ['#FDFDFD', '#F4F0EF', '#EDEBE9'],
+                        shadowColor: 'rgba(0,0,0,0.05)',
+                        shadowBlur: 10,
+                    }
+                }
+            },
+            series: [
+                {
+                    type: 'radar',
+                    data: [
+                        {
+                            value: [
+                                prediction.studentInfo?.grades || 0,
+                                prediction.studentInfo?.attendance! * 100 || 0,
+                                getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) || 0,
+                                prediction.studentInfo?.mentalHealthStatus || 2,
+                                prediction.studentInfo?.distanceFromCampus || 2,
+                                prediction.studentInfo?.extraCurricular || 2
+                            ],
+                            name: 'Student Parameters',
+                            areaStyle: { color: 'rgba(255,140,0,0.3)' },
+                            lineStyle: { color: '#FF8C00', width: 2 },
+                            itemStyle: { color: '#FF8C00' }
+                        },
+                        {
+                            value: [
+                                prediction.avg.gpa,
+                                prediction.avg.attendance *100,
+                                getFamilyIncomeLevel(prediction.avg.familyIncome),
+                                prediction.avg.mentalHealth,
+                                prediction.avg.distanceFromCampus,
+                                prediction.avg.extraCurricular
+                            ],
+                            name: 'Average Student',
+                            lineStyle: { color: '#02AB82', width: 1, type: 'dashed' },
+                            itemStyle: { color: '#02AB82' }
+                        }
+                    ]
+                }
+            ],
+            tooltip: { trigger: 'item' },
+            legend: {
+                data: ['Student Parameters', 'Average Student'],
+                bottom: 0,
+                itemGap: 40
+            }
+        };
+
+        myChart.setOption(option);
+        // Handle resize
+        window.addEventListener('resize', () => {
+            myChart.resize();
+        });
+
+        return () => {
+            window.removeEventListener('resize', () => {
+                myChart.resize();
+            });
+            myChart.dispose();
+        };
+    }, [prediction]);
+
+    useEffect(() => {
+        fetchPrediction();
+    }, [fetchPrediction]);
+
+    useEffect(() => {
+        const cleanup = initRadarChart();
+        return cleanup;
+    }, [initRadarChart]);
+
+    if (loading) {
+        return <div className="flex justify-center items-center h-screen">Loading...</div>;
+    }
+
+    if (!prediction) {
+
+        return <div className="flex justify-center items-center h-screen text-red-500">Prediction data not available.</div>;
+    }
+    function getFamilyIncomeLevel(familyIncome: number | null | undefined): number {
+        if (!familyIncome) return 0;
+        return familyIncome < 30000 ? 1 : familyIncome < 85000 ? 2 : 3;
+    }
     // Critical factors
     const criticalFactors = [
-        { name: "GPA", value: "2.1/4.0", status: "Critical", icon: "fa-graduation-cap" },
-        { name: "Attendance", value: "65%", status: "Critical", icon: "fa-calendar-check" },
-        { name: "Family Income", value: "Low", status: "High Risk", icon: "fa-money-bill-wave" },
+        { name: "GPA", value: `${prediction.studentInfo?.grades || 1}/4.0`, status: "Critical", icon: "fa-graduation-cap" },
+        { name: "Attendance", value: prediction.studentInfo?.attendance ? `${prediction.studentInfo.attendance * 100}%` : 'N/A', status: "Critical", icon: "fa-calendar-check" },
+        {
+            name: "Family Income", value: getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 1 ? 'Low' :
+                getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 2 ? 'Medium' :
+                    getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 3 ? 'High' : 'N/A', status: "High Risk", icon: "fa-money-bill-wave"
+        },
         { name: "Mental Health", value: "Concerning", status: "High Risk", icon: "fa-brain" },
         { name: "Distance from Campus", value: "Far (25 miles)", status: "Medium Risk", icon: "fa-route" },
     ];
@@ -79,121 +176,18 @@ const Profile: React.FC = () => {
         },
     ];
 
-    // Initialize radar chart
-    React.useEffect(() => {
-        const fetchPrediction = async () => {
-            console.log(file);
-            if (file) {
-                const response = await MlService.predictOne(file, index);
-                setPrediction(response);
-            }
-        };
+    const getRiskBadgeStyle = (category: string) =>
+    ({
+        High: 'bg-[#FF8C00] text-white',
+        Moderate: 'bg-[#EBA44E] text-white',
+        Low: 'bg-[#02AB82] text-white',
+        'Very Low': 'bg-gray-500 text-white'
+    }[category] || 'bg-gray-400 text-white');
 
-        fetchPrediction();
-        
-        const chartDom = document.getElementById('radar-chart');
-        if (chartDom) {
-            const myChart = echarts.init(chartDom);
-
-            const option = {
-                animation: false,
-                radar: {
-                    indicator: [
-                        { name: 'GPA', max: 4 },
-                        { name: 'Attendance', max: 100 },
-                        { name: 'Family Income', max: 3 },
-                        { name: 'Mental Health', max: 3 },
-                        { name: 'Distance from Campus', max: 3 },
-                        { name: 'Extracurricular', max: 3 },
-                    ],
-                    splitArea: {
-                        areaStyle: {
-                            color: ['#FDFDFD', '#F4F0EF', '#EDEBE9'],
-                            shadowColor: 'rgba(0, 0, 0, 0.05)',
-                            shadowBlur: 10
-                        }
-                    }
-                },
-                series: [
-                    {
-                        name: 'Risk Factors',
-                        type: 'radar',
-                        data: [
-                            {
-                                value: [2.1, 65, 1, 1, 1, 1],
-                                name: 'Student Parameters',
-                                areaStyle: {
-                                    color: 'rgba(255, 140, 0, 0.3)'
-                                },
-                                lineStyle: {
-                                    color: '#FF8C00',
-                                    width: 2
-                                },
-                                itemStyle: {
-                                    color: '#FF8C00'
-                                }
-                            },
-                            {
-                                value: [3.5, 90, 2, 2.5, 2, 2],
-                                name: 'Average Student',
-                                lineStyle: {
-                                    color: '#02AB82',
-                                    width: 1,
-                                    type: 'dashed'
-                                },
-                                itemStyle: {
-                                    color: '#02AB82'
-                                }
-                            }
-                        ]
-                    }
-                ],
-                tooltip: {
-                    trigger: 'item'
-                },
-                legend: {
-                    data: ['Student Parameters', 'Average Student'],
-                    bottom: 0,
-                    itemGap: 40,
-                }
-            };
-
-            myChart.setOption(option);
-
-            // Handle resize
-            window.addEventListener('resize', () => {
-                myChart.resize();
-            });
-
-            return () => {
-                window.removeEventListener('resize', () => {
-                    myChart.resize();
-                });
-                myChart.dispose();
-            };
-        }
-    }, [file,index]);
-
-    // Risk category badge styling
-    const getRiskBadgeStyle = (category: string) => {
-        switch (category) {
-            case 'High':
-                return 'bg-[#FF8C00] text-white';
-            case 'Moderate':
-                return 'bg-[#EBA44E] text-white';
-            case 'Low':
-                return 'bg-[#02AB82] text-white';
-            default:
-                return 'bg-gray-500 text-white';
-        }
-    };
-
-    // Risk probability bar color
-    const getRiskProgressColor = (probability: number) => {
-        if (probability >= 70.0) return 'bg-gradient-to-r from-[#FF8C00] to-[#FF5C00]';
-        if (probability >= 40.0) return 'bg-gradient-to-r from-[#EBA44E] to-[#F0B86C]';
-        return 'bg-gradient-to-r from-[#02AB82] to-[#04D8A2]';
-    };
+    const getRiskProgressColor = (probability: number) =>
+        probability >= 70 ? 'bg-gradient-to-r from-[#FF8C00] to-[#FF5C00]' :
+            probability >= 40 ? 'bg-gradient-to-r from-[#EBA44E] to-[#F0B86C]' :
+                'bg-gradient-to-r from-[#02AB82] to-[#04D8A2]';
 
     return (
         <div className="min-h-screen bg-[#FDFDFD] text-[#31475E]">
@@ -202,8 +196,8 @@ const Profile: React.FC = () => {
                 <div className="mb-8">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
                         <div>
-                            <h1 className="text-3xl font-bold mb-2">{studentData.name}</h1>
-                            <p className="text-gray-500 font-mono">ID: {prediction?.id}</p>
+                            <h1 className="text-3xl font-bold mb-2">{prediction?.studentInfo?.firstName} {prediction?.studentInfo?.lastName}</h1>
+                            <p className="text-gray-500 font-mono">ID: {prediction?.studentInfo?.id}</p>
                         </div>
                         <Badge className={`text-sm py-1 px-4 ${getRiskBadgeStyle(riskCategory)} !rounded-button`}>
                             {riskCategory} Risk
@@ -216,8 +210,8 @@ const Profile: React.FC = () => {
                             <span className="text-2xl font-bold">{dropoutProbability}%</span>
                         </div>
                         <Progress
-                            value={dropoutProbability}
-                            className={`h-4 ${getRiskProgressColor(dropoutProbability)}`}
+                            value={score}
+                            className={`h-4 ${getRiskProgressColor(score)}`}
                         />
                     </Card>
                 </div>
@@ -230,7 +224,7 @@ const Profile: React.FC = () => {
                             <h2 className="text-xl font-semibold mb-4">Risk Analysis</h2>
                             <div className="space-y-4">
                                 <p>
-                                    {prediction?.firstName} {prediction?.lastName} is currently classified as a <strong>high-risk student</strong> with a 78% probability of dropping out before graduation. This assessment is based on several critical factors in his academic and personal profile.
+                                    {prediction?.studentInfo?.firstName} {prediction?.studentInfo?.lastName} is currently classified as a <strong>high-risk student</strong> with a 78% probability of dropping out before graduation. This assessment is based on several critical factors in his academic and personal profile.
                                 </p>
                                 <p>
                                     The most concerning indicator is his <strong>low GPA of 2.1</strong>, which falls significantly below the department average of 3.2. This suggests ongoing academic difficulties that may be compounding over time. Additionally, his <strong>attendance rate of 65%</strong> indicates inconsistent engagement with coursework, which strongly correlates with poor academic outcomes.
@@ -264,22 +258,20 @@ const Profile: React.FC = () => {
                                     key={index}
                                     className="flex items-center p-3 rounded-lg hover:bg-[#FFF0E5] transition-colors cursor-pointer"
                                 >
-                                    <div className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 ${
-                                        factor.status === 'Critical' ? 'bg-[#FF8C00]/10 text-[#FF8C00]' :
-                                            factor.status === 'High Risk' ? 'bg-[#EBA44E]/10 text-[#EBA44E]' :
-                                                'bg-[#02AB82]/10 text-[#02AB82]'
-                                    }`}>
+                                    <div className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 ${factor.status === 'Critical' ? 'bg-[#FF8C00]/10 text-[#FF8C00]' :
+                                        factor.status === 'High Risk' ? 'bg-[#EBA44E]/10 text-[#EBA44E]' :
+                                            'bg-[#02AB82]/10 text-[#02AB82]'
+                                        }`}>
                                         <i className={`fas ${factor.icon}`}></i>
                                     </div>
                                     <div>
                                         <h3 className="font-medium">{factor.name}</h3>
                                         <div className="flex items-center">
                                             <span className="text-sm text-gray-600 mr-2">{factor.value}</span>
-                                            <Badge className={`text-xs ${
-                                                factor.status === 'Critical' ? 'bg-[#FF8C00]/20 text-[#FF8C00]' :
-                                                    factor.status === 'High Risk' ? 'bg-[#EBA44E]/20 text-[#EBA44E]' :
-                                                        'bg-[#02AB82]/20 text-[#02AB82]'
-                                            } !rounded-button whitespace-nowrap`}>
+                                            <Badge className={`text-xs ${factor.status === 'Critical' ? 'bg-[#FF8C00]/20 text-[#FF8C00]' :
+                                                factor.status === 'High Risk' ? 'bg-[#EBA44E]/20 text-[#EBA44E]' :
+                                                    'bg-[#02AB82]/20 text-[#02AB82]'
+                                                } !rounded-button whitespace-nowrap`}>
                                                 {factor.status}
                                             </Badge>
                                         </div>

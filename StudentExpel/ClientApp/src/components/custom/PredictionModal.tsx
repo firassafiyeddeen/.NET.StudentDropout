@@ -7,15 +7,6 @@ import MlService from "../../API/MlService";
 import Pagination from "@/components/custom/Pagination";
 import { Link } from '@tanstack/react-router'
 
-interface Prediction {
-    id: number,
-    firstName: string;
-    lastName: string;
-    dateOfBirth: string;
-    expelled: string;
-    score: number[];
-}
-
 interface PredictionModalProps {
     predictions: Prediction[];
     file: File;
@@ -35,7 +26,7 @@ const PredictionModal: React.FC<PredictionModalProps> = ({ predictions, file, on
         setLoading(true);
         try {
             const response = await MlService.generateReport(file);
-            downloadFile(response.data, "report.pdf");
+            downloadFile(response, "report.pdf");
         } catch (error) {
             console.error("Generate report error:", error);
         } finally {
@@ -75,12 +66,12 @@ const PredictionModal: React.FC<PredictionModalProps> = ({ predictions, file, on
                         <TableBody>
                             {currentPageData.map((item, index) => (
                                 <TableRow key={index}>
-                                    <TableCell>{item.firstName}</TableCell>
-                                    <TableCell>{item.lastName}</TableCell>
-                                    <TableCell>{new Date(item.dateOfBirth).toLocaleDateString()}</TableCell>
+                                    <TableCell>{item.studentInfo.firstName}</TableCell>
+                                    <TableCell>{item.studentInfo.lastName}</TableCell>
+                                    <TableCell>{new Date(item.studentInfo.dateOfBirth).toLocaleDateString()}</TableCell>
                                     <TableCell>{item.expelled}</TableCell>
                                     <TableCell>
-                                        <Link to={`/profile/${item.id}`}>
+                                        <Link to={`/profile/${item.studentInfo.id}`}>
                                             <Button>View Details</Button>
                                         </Link>
                                     </TableCell>

@@ -65,9 +65,9 @@ public sealed class ReportService : IReportService
         StudentPredictionResult student,
         ref int yPosition)
     {
-        graphics.DrawString(student.FirstName, font, XBrushes.Black, new XPoint(Margin, yPosition));
-        graphics.DrawString(student.LastName, font, XBrushes.Black, new XPoint(Margin + 100, yPosition));
-        graphics.DrawString(student.DateOfBirth.ToString("MM/dd/yyyy"), font, XBrushes.Black,
+        graphics.DrawString(student.StudentInfo.FirstName, font, XBrushes.Black, new XPoint(Margin, yPosition));
+        graphics.DrawString(student.StudentInfo.LastName, font, XBrushes.Black, new XPoint(Margin + 100, yPosition));
+        graphics.DrawString(student.StudentInfo.DateOfBirth.ToString("MM/dd/yyyy"), font, XBrushes.Black,
             new XPoint(Margin + 200, yPosition));
         graphics.DrawString(student.Expelled, font, XBrushes.Black, new XPoint(Margin + 300, yPosition));
 

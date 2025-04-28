@@ -14,18 +14,15 @@ export default class MlService {
             .then(response => response.data);
     }
 
-    static async predictOne(file: File, id:number): Promise<any> {
+    static async predictOne(file: File, id: number): Promise<Prediction> {
         const formData = new FormData();
         formData.append('file', file);
 
-        return await apiClient.post(`/api/ml/predictOne/${id}`, formData,
-            {
-                headers: {
-                    'Content-Type': 'multipart/form-data'
-                }
-            })
-            .then(response => response.data);
+        return await apiClient.post<Prediction>(`/api/ml/predictOne/${id}`, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        }).then(res => res.data);
     }
+
 
     static async getTemplate(): Promise<any> {
         return await apiClient.get('/api/ml/template', {

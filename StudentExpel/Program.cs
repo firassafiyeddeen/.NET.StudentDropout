@@ -1,3 +1,4 @@
+using Microsoft.Extensions.ML;
 using WebApp1;
 using WebApp1.Handlers;
 
@@ -7,7 +8,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddServices(builder.Configuration);
-
+builder.Services.AddPredictionEnginePool<MLStudentExpel.ModelInput, MLStudentExpel.ModelOutput>()
+    .FromFile("MLStudentExpel.mlnet");
 var app = builder.Build();
 
 app.UseCors("AllowAll");
