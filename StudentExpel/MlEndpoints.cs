@@ -24,7 +24,7 @@ public static class MlEndpoints
         {
             var result = await expelService.PredictExpulsionAsync(file, cancellationToken);
             return TypedResults.Ok(result);
-        });
+        }).DisableAntiforgery();
 
         ml.MapPost("predictOne/{id:int}", async (
             IFormFile file,
@@ -34,8 +34,8 @@ public static class MlEndpoints
         {
             var result = await expelService.PredictExpulsionByIdAsync(file, id, cancellationToken);
             return TypedResults.Ok(result);
-        });
-        
+        }).DisableAntiforgery();
+
         ml.MapPost("report", async (
             IFormFile file,
             [FromServices] IReportService reportService,
@@ -44,7 +44,7 @@ public static class MlEndpoints
             var result = await reportService.GenerateReportAsync(file, cancellationToken);
 
             return Results.File(result, "application/pdf", "report.pdf");
-        });
+        }).DisableAntiforgery();
 
         return routeBuilder;
     }

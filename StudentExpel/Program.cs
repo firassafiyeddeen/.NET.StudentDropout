@@ -1,4 +1,3 @@
-using Microsoft.OpenApi.Models;
 using WebApp1;
 using WebApp1.Handlers;
 
@@ -20,7 +19,6 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseMiddleware<GlobalExceptionHandler>();
-
 app.MapGroup("/api")
     .MapMlEndpoints();
 
