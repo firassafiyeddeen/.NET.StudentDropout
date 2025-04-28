@@ -1,0 +1,1562 @@
+﻿{
+  "Scenario": "Classification",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": true,
+    "Type": "TabularFile",
+    "FilePath": "C:\\WorkFolder\\GitRepositories\\.NET.StudentExpel\\ML.Engine\\synthetic_student_dataset_updated.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "Student ID",
+        "ColumnPurpose": "Ignore",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Date of Birth",
+        "ColumnPurpose": "Ignore",
+        "ColumnDataFormat": "DateTime",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Age",
+        "ColumnPurpose": "Ignore",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Gender",
+        "ColumnPurpose": "Ignore",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Ethnicity",
+        "ColumnPurpose": "Ignore",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Sexual Orientation",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Disabilities",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Nationality",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Residence",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Country",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "High School",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Country (School)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "If Other, Specify",
+        "ColumnPurpose": "Ignore",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Current Program",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Professional Experience",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "1st Year Generation (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Calendar Schedule (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Program Structure (Enrollment)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Students per Class",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Course Evaluation (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Teacher Evaluation (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Grades (via Student ID)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Org Chart (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Admission Support (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Financial Support (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Legal Assistance (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Academic Support (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Psychological Support (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Career Support (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "IT Support (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "International Office (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Mentorship (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Student Life Coord. (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Student Council (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Complaints Framework (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Resolution Framework (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "% Resolved/Unresolved Complaints",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Info System (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Withdrawal System (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Dropout System (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Communication System (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Late Payment per Student Code (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Orientation Material (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Career Material (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Pre-requisite Courses (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Legal Material (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Academic Support Material (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Services Material (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Digital Platform Material (1/0)",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Attendence",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Family Income",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Social activity",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Academic Performance",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Extra Curricular",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Dropping out",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestOva",
+        "Score": 0.61317696414950418,
+        "RuntimeInSeconds": 1.63,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * e8 * e9 * e10 * e11 * e12 * e14 * e20",
+          "e0": {
+            "OutputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)"
+            ],
+            "InputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular"
+            ],
+            "InputColumnNames": [
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular"
+            ]
+          },
+          "e10": {
+            "InputColumnName": "Students per Class",
+            "OutputColumnName": "Students per Class"
+          },
+          "e11": {
+            "InputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)",
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular",
+              "Disabilities",
+              "Nationality",
+              "Residence",
+              "Country",
+              "High School",
+              "Country (School)",
+              "Current Program",
+              "Professional Experience",
+              "Students per Class"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e12": {
+            "OutputColumnName": "Dropping out",
+            "InputColumnName": "Dropping out",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e14": {
+            "NumberOfTrees": 4,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 1.0,
+            "LabelColumnName": "Dropping out",
+            "FeatureColumnName": "Features"
+          },
+          "e2": {
+            "InputColumnName": "Disabilities",
+            "OutputColumnName": "Disabilities"
+          },
+          "e20": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e3": {
+            "InputColumnName": "Nationality",
+            "OutputColumnName": "Nationality"
+          },
+          "e4": {
+            "InputColumnName": "Residence",
+            "OutputColumnName": "Residence"
+          },
+          "e5": {
+            "InputColumnName": "Country",
+            "OutputColumnName": "Country"
+          },
+          "e6": {
+            "InputColumnName": "High School",
+            "OutputColumnName": "High School"
+          },
+          "e7": {
+            "InputColumnName": "Country (School)",
+            "OutputColumnName": "Country (School)"
+          },
+          "e8": {
+            "InputColumnName": "Current Program",
+            "OutputColumnName": "Current Program"
+          },
+          "e9": {
+            "InputColumnName": "Professional Experience",
+            "OutputColumnName": "Professional Experience"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmMulti",
+        "Score": 0.59736842105263155,
+        "RuntimeInSeconds": 0.881,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * e8 * e9 * e10 * e11 * e12 * e15 * e20",
+          "e0": {
+            "OutputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)"
+            ],
+            "InputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular"
+            ],
+            "InputColumnNames": [
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular"
+            ]
+          },
+          "e10": {
+            "InputColumnName": "Students per Class",
+            "OutputColumnName": "Students per Class"
+          },
+          "e11": {
+            "InputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)",
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular",
+              "Disabilities",
+              "Nationality",
+              "Residence",
+              "Country",
+              "High School",
+              "Country (School)",
+              "Current Program",
+              "Professional Experience",
+              "Students per Class"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e12": {
+            "OutputColumnName": "Dropping out",
+            "InputColumnName": "Dropping out",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e15": {
+            "NumberOfLeaves": 4,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 1.0,
+            "NumberOfTrees": 4,
+            "SubsampleFraction": 1.0,
+            "MaximumBinCountPerFeature": 254,
+            "FeatureFraction": 1.0,
+            "L1Regularization": 2E-10,
+            "L2Regularization": 1.0,
+            "LabelColumnName": "Dropping out",
+            "FeatureColumnName": "Features"
+          },
+          "e2": {
+            "InputColumnName": "Disabilities",
+            "OutputColumnName": "Disabilities"
+          },
+          "e20": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e3": {
+            "InputColumnName": "Nationality",
+            "OutputColumnName": "Nationality"
+          },
+          "e4": {
+            "InputColumnName": "Residence",
+            "OutputColumnName": "Residence"
+          },
+          "e5": {
+            "InputColumnName": "Country",
+            "OutputColumnName": "Country"
+          },
+          "e6": {
+            "InputColumnName": "High School",
+            "OutputColumnName": "High School"
+          },
+          "e7": {
+            "InputColumnName": "Country (School)",
+            "OutputColumnName": "Country (School)"
+          },
+          "e8": {
+            "InputColumnName": "Current Program",
+            "OutputColumnName": "Current Program"
+          },
+          "e9": {
+            "InputColumnName": "Professional Experience",
+            "OutputColumnName": "Professional Experience"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmMulti",
+        "Score": 0.55,
+        "RuntimeInSeconds": 0.86,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * e8 * e9 * e10 * e11 * e12 * e15 * e20",
+          "e0": {
+            "OutputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)"
+            ],
+            "InputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular"
+            ],
+            "InputColumnNames": [
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular"
+            ]
+          },
+          "e10": {
+            "InputColumnName": "Students per Class",
+            "OutputColumnName": "Students per Class"
+          },
+          "e11": {
+            "InputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)",
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular",
+              "Disabilities",
+              "Nationality",
+              "Residence",
+              "Country",
+              "High School",
+              "Country (School)",
+              "Current Program",
+              "Professional Experience",
+              "Students per Class"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e12": {
+            "OutputColumnName": "Dropping out",
+            "InputColumnName": "Dropping out",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e15": {
+            "NumberOfLeaves": 4,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 0.99999977667298645,
+            "NumberOfTrees": 4,
+            "SubsampleFraction": 0.99999977667298645,
+            "MaximumBinCountPerFeature": 261,
+            "FeatureFraction": 0.9450888376678519,
+            "L1Regularization": 4.5786353380398176E-10,
+            "L2Regularization": 0.99999977667298645,
+            "LabelColumnName": "Dropping out",
+            "FeatureColumnName": "Features"
+          },
+          "e2": {
+            "InputColumnName": "Disabilities",
+            "OutputColumnName": "Disabilities"
+          },
+          "e20": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e3": {
+            "InputColumnName": "Nationality",
+            "OutputColumnName": "Nationality"
+          },
+          "e4": {
+            "InputColumnName": "Residence",
+            "OutputColumnName": "Residence"
+          },
+          "e5": {
+            "InputColumnName": "Country",
+            "OutputColumnName": "Country"
+          },
+          "e6": {
+            "InputColumnName": "High School",
+            "OutputColumnName": "High School"
+          },
+          "e7": {
+            "InputColumnName": "Country (School)",
+            "OutputColumnName": "Country (School)"
+          },
+          "e8": {
+            "InputColumnName": "Current Program",
+            "OutputColumnName": "Current Program"
+          },
+          "e9": {
+            "InputColumnName": "Professional Experience",
+            "OutputColumnName": "Professional Experience"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeOva",
+        "Score": 0.51535087719298245,
+        "RuntimeInSeconds": 1.393,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * e8 * e9 * e10 * e11 * e12 * e13 * e20",
+          "e0": {
+            "OutputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)"
+            ],
+            "InputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular"
+            ],
+            "InputColumnNames": [
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular"
+            ]
+          },
+          "e10": {
+            "InputColumnName": "Students per Class",
+            "OutputColumnName": "Students per Class"
+          },
+          "e11": {
+            "InputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)",
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular",
+              "Disabilities",
+              "Nationality",
+              "Residence",
+              "Country",
+              "High School",
+              "Country (School)",
+              "Current Program",
+              "Professional Experience",
+              "Students per Class"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e12": {
+            "OutputColumnName": "Dropping out",
+            "InputColumnName": "Dropping out",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e13": {
+            "NumberOfLeaves": 4,
+            "MinimumExampleCountPerLeaf": 15,
+            "NumberOfTrees": 4,
+            "MaximumBinCountPerFeature": 223,
+            "FeatureFraction": 0.96259944002341558,
+            "LearningRate": 0.46680114297353603,
+            "LabelColumnName": "Dropping out",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          },
+          "e2": {
+            "InputColumnName": "Disabilities",
+            "OutputColumnName": "Disabilities"
+          },
+          "e20": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e3": {
+            "InputColumnName": "Nationality",
+            "OutputColumnName": "Nationality"
+          },
+          "e4": {
+            "InputColumnName": "Residence",
+            "OutputColumnName": "Residence"
+          },
+          "e5": {
+            "InputColumnName": "Country",
+            "OutputColumnName": "Country"
+          },
+          "e6": {
+            "InputColumnName": "High School",
+            "OutputColumnName": "High School"
+          },
+          "e7": {
+            "InputColumnName": "Country (School)",
+            "OutputColumnName": "Country (School)"
+          },
+          "e8": {
+            "InputColumnName": "Current Program",
+            "OutputColumnName": "Current Program"
+          },
+          "e9": {
+            "InputColumnName": "Professional Experience",
+            "OutputColumnName": "Professional Experience"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeOva",
+        "Score": 0.49846153846153846,
+        "RuntimeInSeconds": 1.86,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * e8 * e9 * e10 * e11 * e12 * e13 * e20",
+          "e0": {
+            "OutputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)"
+            ],
+            "InputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular"
+            ],
+            "InputColumnNames": [
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular"
+            ]
+          },
+          "e10": {
+            "InputColumnName": "Students per Class",
+            "OutputColumnName": "Students per Class"
+          },
+          "e11": {
+            "InputColumnNames": [
+              "Sexual Orientation",
+              "Program Structure (Enrollment)",
+              "1st Year Generation (1/0)",
+              "Calendar Schedule (1/0)",
+              "Course Evaluation (1/0)",
+              "Teacher Evaluation (1/0)",
+              "Grades (via Student ID)",
+              "Org Chart (1/0)",
+              "Admission Support (1/0)",
+              "Financial Support (1/0)",
+              "Legal Assistance (1/0)",
+              "Academic Support (1/0)",
+              "Psychological Support (1/0)",
+              "Career Support (1/0)",
+              "IT Support (1/0)",
+              "International Office (1/0)",
+              "Mentorship (1/0)",
+              "Student Life Coord. (1/0)",
+              "Student Council (1/0)",
+              "Complaints Framework (1/0)",
+              "Resolution Framework (1/0)",
+              "% Resolved/Unresolved Complaints",
+              "Info System (1/0)",
+              "Withdrawal System (1/0)",
+              "Dropout System (1/0)",
+              "Communication System (1/0)",
+              "Late Payment per Student Code (1/0)",
+              "Orientation Material (1/0)",
+              "Career Material (1/0)",
+              "Pre-requisite Courses (1/0)",
+              "Legal Material (1/0)",
+              "Academic Support Material (1/0)",
+              "Services Material (1/0)",
+              "Digital Platform Material (1/0)",
+              "Attendence",
+              "Family Income",
+              "Social activity",
+              "Academic Performance",
+              "Extra Curricular",
+              "Disabilities",
+              "Nationality",
+              "Residence",
+              "Country",
+              "High School",
+              "Country (School)",
+              "Current Program",
+              "Professional Experience",
+              "Students per Class"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e12": {
+            "OutputColumnName": "Dropping out",
+            "InputColumnName": "Dropping out",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e13": {
+            "NumberOfLeaves": 4,
+            "MinimumExampleCountPerLeaf": 20,
+            "NumberOfTrees": 4,
+            "MaximumBinCountPerFeature": 254,
+            "FeatureFraction": 1.0,
+            "LearningRate": 0.099999999999999978,
+            "LabelColumnName": "Dropping out",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          },
+          "e2": {
+            "InputColumnName": "Disabilities",
+            "OutputColumnName": "Disabilities"
+          },
+          "e20": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e3": {
+            "InputColumnName": "Nationality",
+            "OutputColumnName": "Nationality"
+          },
+          "e4": {
+            "InputColumnName": "Residence",
+            "OutputColumnName": "Residence"
+          },
+          "e5": {
+            "InputColumnName": "Country",
+            "OutputColumnName": "Country"
+          },
+          "e6": {
+            "InputColumnName": "High School",
+            "OutputColumnName": "High School"
+          },
+          "e7": {
+            "InputColumnName": "Country (School)",
+            "OutputColumnName": "Country (School)"
+          },
+          "e8": {
+            "InputColumnName": "Current Program",
+            "OutputColumnName": "Current Program"
+          },
+          "e9": {
+            "InputColumnName": "Professional Experience",
+            "OutputColumnName": "Professional Experience"
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "OneHotEncoding",
+      "e1": "ReplaceMissingValues",
+      "e2": "FeaturizeText",
+      "e3": "FeaturizeText",
+      "e4": "FeaturizeText",
+      "e5": "FeaturizeText",
+      "e6": "FeaturizeText",
+      "e7": "FeaturizeText",
+      "e8": "FeaturizeText",
+      "e9": "FeaturizeText",
+      "e10": "FeaturizeText",
+      "e11": "Concatenate",
+      "e12": "MapValueToKey",
+      "e13": "FastTreeOva",
+      "e14": "FastForestOva",
+      "e15": "LightGbmMulti",
+      "e16": "LbfgsLogisticRegressionOva",
+      "e17": "LbfgsMaximumEntropyMulti",
+      "e18": "SdcaMaximumEntropyMulti",
+      "e19": "SdcaLogisticRegressionOva",
+      "e20": "MapKeyToValue"
+    },
+    "Schema": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * e8 * e9 * e10 * e11 * e12 * (e13 + e14 + e15 + e16 + e17 + e18 + e19) * e20",
+    "MetricName": "MacroAccuracy",
+    "ModelFilePath": "C:\\WorkFolder\\GitRepositories\\.NET.StudentExpel\\ML.Engine\\MLStudentExpel.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Tuner": "eci-cfo",
+    "Type": "ClassificationTrainingOption",
+    "TrainingTime": 10,
+    "OptimizeMetric": "MacroAccuracy",
+    "LabelColumn": "Dropping out",
+    "AvailableTrainers": [
+      "SDCA",
+      "LBFGS",
+      "LGBM",
+      "FASTTREE",
+      "FASTFOREST"
+    ],
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "CrossValidationValidationOption",
+      "NumberOfFolds": 5
+    }
+  }
+}
