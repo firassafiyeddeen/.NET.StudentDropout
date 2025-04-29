@@ -341,3 +341,4 @@ ASALocalRun/
 # BeatPulse healthcheck temp database
 healthchecksdb
 /MarketMaze.Server/Controllers/LinkWrapperController.cs
+/StudentExpel/appsettings.json
