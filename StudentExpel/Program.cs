@@ -1,6 +1,8 @@
 using Microsoft.Extensions.ML;
 using WebApp1;
 using WebApp1.Handlers;
+using WebApp1.Services;
+using WebApp1.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,10 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddServices(builder.Configuration);
 builder.Services.AddPredictionEnginePool<MLStudentExpel.ModelInput, MLStudentExpel.ModelOutput>()
     .FromFile("MLStudentExpel.mlnet");
+builder.Services.Configure<OpenAISettings>(
+    builder.Configuration.GetSection("OpenAI"));
+
+builder.Services.AddHttpClient<IOpenAIService, OpenAIService>();
 var app = builder.Build();
 
 app.UseCors("AllowAll");
@@ -24,7 +30,7 @@ app.UseMiddleware<GlobalExceptionHandler>();
 app.MapGroup("/api")
     .MapMlEndpoints();
 
-app.MapFallbackToFile("index.html");
+app.MapFallbackToFile("/index.html");
 
 app.UseSwagger();
 app.UseSwaggerUI();

@@ -8,7 +8,7 @@ using static MLStudentExpel;
 
 namespace WebApp1.Services;
 
-public sealed class ExpelService(PredictionEnginePool<ModelInput, ModelOutput> predictionEnginePool) : IExpelService
+public sealed class ExpelService(PredictionEnginePool<ModelInput, ModelOutput> predictionEnginePool, IOpenAIService openAIService) : IExpelService
 {
     public async Task<List<StudentPredictionResult>> PredictExpulsionAsync(IFormFile file,
         CancellationToken cancellationToken)
@@ -43,8 +43,8 @@ public sealed class ExpelService(PredictionEnginePool<ModelInput, ModelOutput> p
             ExtraCurricular = Math.Round(students.Average(x => x.ExtraCurricular), 2),
             FamilyIncome = Math.Round(students.Average(x => x.FamilyIncome), 2),
             Gpa = Math.Round(students.Average(x => x.Grades), 2),
-            DistanceFromCampus = 2.4f,
-            MentalHealth = 2f
+            SocialActivity = Math.Round(students.Average(x => x.SocialActivity), 2),
+            AcademicPerformance = Math.Round(students.Average(x => x.AcademicPerformance), 2),
         };
         var student = students
             .FirstOrDefault(x => x.Id == id);
@@ -53,12 +53,17 @@ public sealed class ExpelService(PredictionEnginePool<ModelInput, ModelOutput> p
 
         var output = predictionEnginePool.Predict(student.ToModelInput());
 
-        return new StudentPredictionResult
+        var predictedResult = new StudentPredictionResult
         {
             Expelled = output.PredictedLabel,
             Score = output.Score,
             StudentInfo = student,
             Avg = avg
         };
+
+        var llmResponse = await openAIService.AnalyzeStudentAsync(predictedResult);
+        if (llmResponse is not null)
+            predictedResult.Analize = llmResponse;
+        return predictedResult;
     }
 }

@@ -14,27 +14,27 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUpload, setFile }) => {
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const setFileToStore = useFileStore((state) => state.setFile)
 
-    const handleTemplateDownload = async () => {
-        setLoading(true);
-        try {
-            const response = await MlService.getTemplate();
-            downloadFile(response.data, 'template.csv');
-        } catch (error) {
-            console.error('Template download error:', error);
-        } finally {
-            setLoading(false);
-        }
-    };
+    // const handleTemplateDownload = async () => {
+    //     setLoading(true);
+    //     try {
+    //         const response = await MlService.getTemplate();
+    //         downloadFile(response.data, 'template.csv');
+    //     } catch (error) {
+    //         console.error('Template download error:', error);
+    //     } finally {
+    //         setLoading(false);
+    //     }
+    // };
 
-    const downloadFile = (data: BlobPart, filename: string) => {
-        const url = window.URL.createObjectURL(new Blob([data]));
-        const link = document.createElement('a');
-        link.href = url;
-        link.setAttribute('download', filename);
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-    };
+    // const downloadFile = (data: BlobPart, filename: string) => {
+    //     const url = window.URL.createObjectURL(new Blob([data]));
+    //     const link = document.createElement('a');
+    //     link.href = url;
+    //     link.setAttribute('download', filename);
+    //     document.body.appendChild(link);
+    //     link.click();
+    //     link.remove();
+    // };
 
     const handleFileUpload = async (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
@@ -65,7 +65,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUpload, setFile }) => {
                     onChange={handleFileUpload}
                 />
                 <Button onClick={() => fileInputRef.current?.click()}>Choose File</Button>
-                <Button onClick={handleTemplateDownload}>Download Template</Button>
+                {/* <Button onClick={handleTemplateDownload}>Download Template</Button> */}
             </div>
         </div>
     );

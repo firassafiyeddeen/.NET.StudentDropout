@@ -3,14 +3,6 @@ import { Card } from "@/components/ui/card";
 import PredictionModal from "@/components/custom/PredictionModal";
 import FileUpload from "@/components/custom/FileUpload";
 
-interface Prediction {
-    firstName: string;
-    lastName: string;
-    dateOfBirth: string;
-    expelled: string;
-    score: number[];
-}
-
 const Home: React.FC = () => {
     const [predictions, setPredictions] = useState<Prediction[]>([]);
     const [isModalOpen, setIsModalOpen] = useState(false);

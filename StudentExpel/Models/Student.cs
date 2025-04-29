@@ -6,10 +6,8 @@ namespace WebApp1.Models;
 public sealed record Student
 {
     public int Id { get; init; }
-    public string FirstName => $"FirstName {Id.ToString()}";
-
-    public string LastName => $"LastName {Id.ToString()}";
-
+    public string FirstName => RandomNames.Names[Id].FirstName;
+    public string LastName => RandomNames.Names[Id].LastName;
     public string StudentID { get; init; }
     public DateTime DateOfBirth { get; init; }
     public int Age { get; init; }
