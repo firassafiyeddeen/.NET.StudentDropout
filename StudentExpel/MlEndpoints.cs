@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
+using WebApp1.Models;
 using WebApp1.Services.Interfaces;
 
 namespace WebApp1;
@@ -26,13 +28,23 @@ public static class MlEndpoints
             return TypedResults.Ok(result);
         }).DisableAntiforgery();
 
-        ml.MapPost("predictOne/{id:int}", async (
-            IFormFile file,
-            [FromRoute] int id,
+        ml.MapPost("predictOne", async (
+            StudentPredictionResult studentPrediction,
             [FromServices] IExpelService expelService,
+            [FromServices] IMemoryCache cache,
             CancellationToken cancellationToken) =>
         {
-            var result = await expelService.PredictExpulsionByIdAsync(file, id, cancellationToken);
+            var cacheKey = $"predict:{studentPrediction.StudentInfo.Id}";
+            if (!cache.TryGetValue(cacheKey, out StudentPredictionResult result))
+            {
+                result = await expelService.AnalizePredictionResult(studentPrediction, cancellationToken);
+                var options = new MemoryCacheEntryOptions
+                {
+                    AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5)
+                };
+
+                cache.Set(cacheKey, result, options);
+            }
             return TypedResults.Ok(result);
         }).DisableAntiforgery();
 

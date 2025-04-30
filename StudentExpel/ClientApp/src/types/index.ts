@@ -24,7 +24,7 @@ interface Prediction {
 }
 interface LLMResponse {
     analyzedText: string;
-    recommendations: LLMRecomendation[];
+    recommendations?: LLMRecomendation[];
 }
 interface LLMRecomendation{
     title: string;

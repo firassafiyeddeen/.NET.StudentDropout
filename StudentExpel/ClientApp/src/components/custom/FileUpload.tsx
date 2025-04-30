@@ -2,7 +2,7 @@ import React, { useRef, useState, type ChangeEvent } from 'react';
 import MlService from '../../API/MlService';
 import { Button } from '@/components/ui/button';
 import Loader from "@/components/custom/Loader";
-import {useFileStore} from "@/stores/fileStore.ts";
+import { useFileStore } from "@/stores/fileStore.ts";
 
 interface FileUploadProps {
     onUpload: (data: any) => void;
@@ -50,22 +50,45 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUpload, setFile }) => {
             console.error('Prediction error:', error);
         } finally {
             setLoading(false);
-            if (fileInputRef.current) fileInputRef.current.value = '';
         }
     };
 
     return (
-        <div className="space-y-4">
-            {loading && <Loader />}
-            <div className="flex gap-4 items-center justify-center">
+        <div className="space-y-6">
+            {loading && (
+                <div className="flex justify-center">
+                    <Loader />
+                </div>
+            )}
+                {!loading && fileInputRef.current?.files?.[0] && (
+                    <p className="m-1 mt-0 text-gray-700">Uploaded file: {fileInputRef.current.files[0].name}</p>
+                )}
+            <div
+                className="flex flex-col items-center gap-6 border-2 border-dashed border-gray-300 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition-colors"
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                    e.preventDefault();
+                    const file = e.dataTransfer.files?.[0];
+                    if (file) {
+                        handleFileUpload({
+                            target: { files: [file] },
+                        } as unknown as ChangeEvent<HTMLInputElement>);
+                    }
+                }}
+                onClick={() => fileInputRef.current?.click()}
+            >
                 <input
                     type="file"
                     ref={fileInputRef}
                     className="hidden"
                     onChange={handleFileUpload}
                 />
-                <Button onClick={() => fileInputRef.current?.click()}>Choose File</Button>
-                {/* <Button onClick={handleTemplateDownload}>Download Template</Button> */}
+                <p className="text-gray-500">Drag & drop your file here, or click to select</p>
+            </div>
+            <div
+                className={`transition-opacity duration-500 ${loading ? 'opacity-50' : 'opacity-100'
+                    }`}
+            >            
             </div>
         </div>
     );

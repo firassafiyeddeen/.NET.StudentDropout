@@ -1,6 +1,7 @@
 import apiClient from './config';
 
 export default class MlService {
+    
     static async predict(file: File): Promise<any> {
         const formData = new FormData();
         formData.append('file', file);
@@ -14,12 +15,10 @@ export default class MlService {
             .then(response => response.data);
     }
 
-    static async predictOne(file: File, id: number): Promise<Prediction> {
-        const formData = new FormData();
-        formData.append('file', file);
-
-        return await apiClient.post<Prediction>(`/api/ml/predictOne/${id}`, formData, {
-            headers: { 'Content-Type': 'multipart/form-data' },
+    static async predictOne(predictions: Prediction[], id: number): Promise<Prediction> {
+        const prediction = predictions[id];
+        return await apiClient.post<Prediction>(`/api/ml/predictOne`, prediction, {
+            headers: { 'Content-Type': 'application/json'},
         }).then(res => res.data);
     }
 

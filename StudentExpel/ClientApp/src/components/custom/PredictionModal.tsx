@@ -1,65 +1,39 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Pagination from "@/components/custom/Pagination";
-import { Link } from '@tanstack/react-router'
+import { Link } from "@tanstack/react-router";
 
 interface PredictionModalProps {
     predictions: Prediction[];
-    file: File;
     onClose: () => void;
 }
 
 const PAGE_SIZE = 10;
 
-const PredictionModal: React.FC<PredictionModalProps> = ({ predictions, onClose }) => {
+const PredictionCard: React.FC<PredictionModalProps> = ({ predictions, onClose }) => {
     const [page, setPage] = useState(0);
-    // const [loading, setLoading] = useState(false);
-    
+    const [sortConfig, setSortConfig] = useState<{ key: string; direction: "asc" | "desc" } | null>(null);
+
     const totalPages = Math.ceil(predictions.length / PAGE_SIZE);
     const currentPageData = predictions.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
 
-    // const handleGenerateReport = async () => {
-    //     setLoading(true);
-    //     try {
-    //         const response = await MlService.generateReport(file);
-    //         downloadFile(response, "report.pdf");
-    //     } catch (error) {
-    //         console.error("Generate report error:", error);
-    //     } finally {
-    //         setLoading(false);
-    //     }
-    // };
-
-    // const downloadFile = (data: BlobPart, filename: string) => {
-    //     const pdfBlob = new Blob([data], { type: "application/pdf" });
-    //     const blobUrl = window.URL.createObjectURL(pdfBlob);
-    //     const link = document.createElement("a");
-    //     link.href = blobUrl;
-    //     link.setAttribute("download", filename);
-    //     link.click();
-    //     link.remove();
-    //     URL.revokeObjectURL(blobUrl);
-    // };
-
-    const [sortConfig, setSortConfig] = useState<{ key: string; direction: "asc" | "desc" } | null>(null);
-
     const handleSort = (key: string) => {
         let direction: "asc" | "desc" = "asc";
-        if (sortConfig && sortConfig.key === key && sortConfig.direction === "asc") {
+        if (sortConfig?.key === key && sortConfig.direction === "asc") {
             direction = "desc";
         }
         setSortConfig({ key, direction });
 
         predictions.sort((a, b) => {
-            let aValue = a.studentInfo ? a.studentInfo[key as keyof StudentInfo] : "";
-            let bValue = b.studentInfo ? b.studentInfo[key as keyof StudentInfo] : "";
-            if(key === "score"){
+            let aValue = a.studentInfo?.[key as keyof StudentInfo] || "";
+            let bValue = b.studentInfo?.[key as keyof StudentInfo] || "";
+
+            if (key === "score") {
                 aValue = a.score[1] || 0;
                 bValue = b.score[1] || 0;
-            }        
+            }
 
             if (aValue < bValue) return direction === "asc" ? -1 : 1;
             if (aValue > bValue) return direction === "asc" ? 1 : -1;
@@ -68,83 +42,65 @@ const PredictionModal: React.FC<PredictionModalProps> = ({ predictions, onClose 
     };
 
     return (
-        <Dialog open onOpenChange={onClose}>
-            <DialogContent className="w-160 !max-w-none">
-                <DialogHeader>
-                    <DialogTitle className="text-center">Prediction Results</DialogTitle>
-                </DialogHeader>
-
-                <ScrollArea>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead onClick={() => handleSort("firstName")} className="cursor-pointer ">
-                                    First Name
-                                    {sortConfig?.key === "firstName" && (
-                                        <span className="ml-2">
-                                            {sortConfig.direction === "asc" ? "▲" : "▼"}
-                                        </span>
-                                    )}         
-                                </TableHead>
-                                <TableHead onClick={() => handleSort("lastName")} className="cursor-pointer">
-                                    Last Name      
-                                    {sortConfig?.key === "lastName" && (
-                                        <span className="ml-2">
-                                            {sortConfig.direction === "asc" ? "▲" : "▼"}
-                                        </span>
-                                    )}                               
-                                </TableHead>
-                                <TableHead onClick={() => handleSort("dateOfBirth")} className="cursor-pointer">
-                                    Date of Birth            
-                                    {sortConfig?.key === "dateOfBirth" && (
-                                        <span className="ml-2">
-                                            {sortConfig.direction === "asc" ? "▲" : "▼"}
-                                        </span>
-                                    )}                  
-                                </TableHead>
-                                <TableHead onClick={() => handleSort("score")} className="cursor-pointer">
-                                    Expelled
-                                    {sortConfig?.key === "score" && (
-                                        <span className="ml-2">
-                                            {sortConfig.direction === "asc" ? "▲" : "▼"}
-                                        </span>
-                                    )}
-                                </TableHead>
-                                <TableHead>Actions</TableHead>
+        <section className="bg-white p-4 rounded-2xl shadow-xl w-full max-w-6xl mx-auto mt-3 border">
+            <div className="text-center mb-6">
+                <h2 className="text-3xl font-bold text-gray-800">Prediction Results</h2>
+            </div>
+            <ScrollArea className="max-h-[500px]">
+                <Table>
+                    <TableHeader>
+                        <TableRow className="bg-gray-100 text-sm text-gray-700">
+                            <TableHead className="cursor-pointer w-40" onClick={() => handleSort("id")}>Id{sortConfig?.key === "id" && (sortConfig.direction === "asc" ? "▲" : "▼")}</TableHead>
+                            <TableHead className="cursor-pointer w-40" onClick={() => handleSort("firstName")}>
+                                First Name {sortConfig?.key === "firstName" && (sortConfig.direction === "asc" ? "▲" : "▼")}
+                            </TableHead>
+                            <TableHead className="cursor-pointer w-40" onClick={() => handleSort("lastName")}>Last Name  {sortConfig?.key === "lastName" && (sortConfig.direction === "asc" ? "▲" : "▼")} </TableHead>
+                            <TableHead className="cursor-pointer w-40" onClick={() => handleSort("dateOfBirth")}>Date of Birth  {sortConfig?.key === "dateOfBirth" && (sortConfig.direction === "asc" ? "▲" : "▼")}</TableHead>
+                            <TableHead className="cursor-pointer w-40 text-center" onClick={() => handleSort("score")}>Expelled  {sortConfig?.key === "score" && (sortConfig.direction === "asc" ? "▲" : "▼")}</TableHead>
+                            <TableHead className="text-center">Actions</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {currentPageData.map((item, idx) => (
+                            <TableRow key={idx} className={idx % 2 === 0 ? "bg-white" : "bg-gray-50"}>
+                                <TableCell className="font-medium text-gray-800">{(item.studentInfo?.id??0)+1}</TableCell>
+                                <TableCell>{item.studentInfo?.firstName}</TableCell>
+                                <TableCell>{item.studentInfo?.lastName}</TableCell>
+                                <TableCell>{item.studentInfo?.dateOfBirth}</TableCell>
+                                <TableCell className="text-center">
+                                    <span
+                                        className={`text-xs font-semibold px-2 py-1 rounded-full ${item.score[1] > 0.5
+                                                ? "bg-red-100 text-red-600"
+                                                : item.score[1] > 0.2
+                                                    ? "bg-yellow-100 text-yellow-700"
+                                                    : "bg-green-100 text-green-700"
+                                            }`}
+                                    >
+                                        {(item.score[1] * 100).toFixed(2)}%
+                                    </span>
+                                </TableCell>
+                                <TableCell className="text-center">
+                                    <Link to={`/profile/$index`} params={{ index: item.studentInfo?.id?.toString() ?? '0' }}>
+                                        <Button variant="ghost" className="hover:bg-blue-100 text-blue-600 text-sm px-3 py-1">
+                                            View
+                                        </Button>
+                                    </Link>
+                                </TableCell>
                             </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {currentPageData.map((item, index) => (
-                                <TableRow key={index}>
-                                    <TableCell>{item.studentInfo?.firstName || "N/A"}</TableCell>
-                                    <TableCell>{item.studentInfo?.lastName || "N/A"}</TableCell>
-                                    <TableCell>{new Date(item.studentInfo?.dateOfBirth||"N/A").toLocaleDateString()}</TableCell>
-                                    <TableCell>{(item.score[1] *100).toFixed(2)}%</TableCell>
-                                    <TableCell>
-                                        <Link to={`/profile/$index`} params={{ index: item.studentInfo?.id?.toString() || "unknown" }}>
-                                            <Button>View Details</Button>
-                                        </Link>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                </ScrollArea>
+                        ))}
+                    </TableBody>
+                </Table>
 
-                <div className="flex justify-between items-center mt-4">
-                    <Pagination page={page} totalPages={totalPages} setPage={setPage} />
-                    <div className="space-x-2">
-                        {/* <Button onClick={handleGenerateReport} disabled={loading}>
-                            {loading ? "Generating..." : "Download Report"}
-                        </Button> */}
-                        <Button variant="secondary" onClick={onClose}>
-                            Close
-                        </Button>
-                    </div>
-                </div>
-            </DialogContent>
-        </Dialog>
+            </ScrollArea>
+
+            <div className="flex justify-between items-center mt-20">
+                <Pagination page={page} totalPages={totalPages} setPage={setPage} />
+                <Button variant="secondary" onClick={onClose}>
+                    Close
+                </Button>
+            </div>
+        </section>
     );
 };
 
-export default PredictionModal;
+export default PredictionCard;

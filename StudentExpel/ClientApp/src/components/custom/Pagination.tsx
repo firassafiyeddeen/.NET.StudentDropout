@@ -17,11 +17,11 @@ const Pagination: React.FC<PaginationProps> = ({ page, totalPages, setPage }) =>
     };
 
     return (
-        <div className="pagination">
+        <div className="pagination flex justify-between items-center">
             <Button onClick={handlePrevious} disabled={page === 0} variant="secondary">
                 &lt; Prev
             </Button>
-            <span>
+            <span className='ml-3 mr-3'>
         Page {page + 1} of {totalPages}
       </span>
             <Button onClick={handleNext} disabled={page === totalPages - 1} variant="secondary">

@@ -8,16 +8,16 @@ import * as echarts from 'echarts';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas-pro';
 import { Route } from "@/routes/profile/$index.tsx";
-import { useFileStore } from "@/stores/fileStore.ts";
 import MlService from "@/API/MlService.ts";
+import usePredictionStore from '@/stores/predictionStore';
 
 const Profile: React.FC = () => {
-    const { index } = Route.useParams();
-    const file = useFileStore(state => state.file);
+    const predictions = usePredictionStore(state => state.predictions);
 
+    const { index } = Route.useParams();
     const [prediction, setPrediction] = useState<Prediction | null>(null);
     const [loading, setLoading] = useState(true);
-
+console.log(prediction, 'prediction')
     const score = prediction?.score[1] ? prediction.score[1] * 100 : 0;
 
     const dropoutProbability = score.toFixed(2);
@@ -25,10 +25,10 @@ const Profile: React.FC = () => {
     const riskCategory = score > 70 ? 'High' : score > 30 ? 'Moderate' : score > 10 ? 'Low' : 'Very Low';
 
     const fetchPrediction = useCallback(async () => {
-        if (!file) return;
+        if (!predictions) return;
         try {
-            setLoading(true);           
-            const response = await MlService.predictOne(file, +index);              
+            setLoading(true);
+            const response = await MlService.predictOne(predictions, +index);
             setPrediction(response);
 
 
@@ -37,7 +37,7 @@ const Profile: React.FC = () => {
         } finally {
             setLoading(false);
         }
-    }, [file, index]);
+    }, [predictions, index]);
 
     const initRadarChart = useCallback(() => {
         const chartDom = document.getElementById('radar-chart');
@@ -45,12 +45,12 @@ const Profile: React.FC = () => {
         const myChart = echarts.init(chartDom);
 
         const option = {
-            animation: false,
+            animation: true,
             radar: {
                 indicator: [
                     { name: 'GPA', max: 4 },
                     { name: 'Attendance', max: 100 },
-                    { name: 'Family Income', max: 3 },                    
+                    { name: 'Family Income', max: 3 },
                     { name: 'Social Activity', max: 10 },
                     { name: 'Academic Performance', max: 5 },
                     { name: 'Extra Curricular', max: 5 },
@@ -61,7 +61,8 @@ const Profile: React.FC = () => {
                         shadowColor: 'rgba(0,0,0,0.05)',
                         shadowBlur: 10,
                     }
-                }
+                },
+
             },
             series: [
                 {
@@ -84,7 +85,7 @@ const Profile: React.FC = () => {
                         {
                             value: [
                                 prediction.avg.gpa,
-                                prediction.avg.attendance *100,
+                                prediction.avg.attendance * 100,
                                 getFamilyIncomeLevel(prediction.avg.familyIncome),
                                 prediction.avg.socialActivity,
                                 prediction.avg.academicPerformance,
@@ -98,10 +99,11 @@ const Profile: React.FC = () => {
                 }
             ],
             tooltip: { trigger: 'item' },
+
             legend: {
                 data: ['Student Parameters', 'Average Student'],
-                bottom: 0,
-                itemGap: 40
+                bottom: -3,
+                itemGap: 20,
             }
         };
 
@@ -129,15 +131,15 @@ const Profile: React.FC = () => {
     }, [initRadarChart]);
 
     if (loading) {
-     return <div className="flex flex-col justify-center items-center h-screen bg-gradient-to-b from-[#FFF0E5] to-[#FDFDFD]">
-        <div className="relative">
-            <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-[#FF8C00]"></div>
-            <div className="absolute inset-0 flex justify-center items-center">
-                <i className="fas fa-sync-alt text-[#FF8C00] text-2xl"></i>
+        return <div className="flex flex-col justify-center items-center h-screen bg-gradient-to-b from-[#FFF0E5] to-[#FDFDFD]">
+            <div className="relative">
+                <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-[#FF8C00]"></div>
+                <div className="absolute inset-0 flex justify-center items-center">
+                    <i className="fas fa-sync-alt text-[#FF8C00] text-2xl"></i>
+                </div>
             </div>
-        </div>
-        <p className="mt-6 text-xl font-semibold text-[#31475E]">Analyzing data and creating recommendations...</p>
-    </div>;
+            <p className="mt-6 text-xl font-semibold text-[#31475E]">Analyzing data and creating recommendations...</p>
+        </div>;
     }
 
     if (!prediction) {
@@ -168,35 +170,35 @@ const Profile: React.FC = () => {
             name: "Family Income",
             value: getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 1 ? 'Low' :
                 getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 2 ? 'Medium' :
-                    getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 3 ? 'High' : 'N/A',
+                    getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 3 ? 'High' : '0/3',
             status: getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 1 ? "Critical" :
                 getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 2 ? "High Risk" : "Low",
             icon: "fa-money-bill-wave"
         },
         {
             name: "Social Activity",
-            value: prediction.studentInfo?.socialActivity ? `${prediction.studentInfo.socialActivity}/10` : 'N/A',
+            value: prediction.studentInfo?.socialActivity ? `${prediction.studentInfo.socialActivity}/10` : '0',
             status: prediction.studentInfo?.socialActivity && prediction.studentInfo.socialActivity < 4 ? "Critical" :
                 (prediction.studentInfo?.socialActivity ?? 0) < 7 ? "High Risk" : "Low",
             icon: "fa-users"
         },
         {
             name: "Academic Performance",
-            value: prediction.studentInfo?.academicPerformance ? `${prediction.studentInfo.academicPerformance}/5` : 'N/A',
+            value: prediction.studentInfo?.academicPerformance ? `${prediction.studentInfo.academicPerformance}/5` : '0/5',
             status: prediction.studentInfo?.academicPerformance && prediction.studentInfo.academicPerformance < 2 ? "Critical" :
                 (prediction.studentInfo?.academicPerformance ?? 0) < 4 ? "High Risk" : "Low",
             icon: "fa-chart-bar"
         },
         {
             name: "Extra Curricular",
-            value: prediction.studentInfo?.extraCurricular ? `${prediction.studentInfo.extraCurricular}/5` : 'N/A',
+            value: prediction.studentInfo?.extraCurricular ? `${prediction.studentInfo.extraCurricular}/5` : '0/5',
             status: prediction.studentInfo?.extraCurricular && prediction.studentInfo.extraCurricular < 2 ? "Critical" :
                 (prediction.studentInfo?.extraCurricular ?? 0) < 4 ? "High Risk" : "Low",
             icon: "fa-futbol"
         },
     ];
 
-   
+
     const getRiskBadgeStyle = (category: string) =>
     ({
         High: 'bg-[#FF8C00] text-white',
@@ -218,44 +220,45 @@ const Profile: React.FC = () => {
                 <div className="mb-8">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
                         <div>
-                             <h1 className="text-3xl font-bold mb-2">{prediction?.studentInfo?.firstName} {prediction?.studentInfo?.lastName}</h1>                          
-                                              
+                            <h1 className="text-3xl font-bold mb-2">{prediction?.studentInfo?.firstName} {prediction?.studentInfo?.lastName}</h1>
+
                             <p className="text-gray-500 font-mono">ID: {prediction?.studentInfo?.id}</p>
-                        </div> 
-                         <div>
-                         <Button
-                    className="h-7.5 px-4 py-1 mr-3 bg-[#31475E] hover:bg-[#31475E]/90 text-white !rounded-button whitespace-nowrap cursor-pointer"
-                    onClick={() => window.history.back()}
-                >
-                    <i className="fas fa-arrow-left mr-2"></i> Back
-                </Button>   
-                         <Button
-                            className="bg-[#FF8C00] h-7.5 px-4 py-1 mr-3 hover:bg !rounded-button whitespace-nowrap cursor-pointer"
-                            onClick={() => {
-                            try {
-                                const pdfSection = document.getElementById('pdfsection');
-                                if (!pdfSection) {
-                                    throw new Error("PDF section not found");
-                                }
-                                html2canvas(pdfSection, {
-                                    scale: 2, // Increase resolution
-                                    useCORS: true, // Enable cross-origin resource sharing
-                                }).then((canvas) => {
-                                    const imgData = canvas.toDataURL('image/png');
-                                    const pdf = new jsPDF('p', 'mm', 'a4');
-                                    const pdfWidth = pdf.internal.pageSize.getWidth();
-                                    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-                                    pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-                                    pdf.save('profile.pdf');
-                                });
-                            } catch (error) {
-                                console.error("Error generating PDF:", error);
-                            }}}>
-                            <i className="fas fa-download mr-2"> </i>Download as PDF
-                        </Button>         
-                        <Badge className={`text-sm py-1 px-4 ${getRiskBadgeStyle(riskCategory)} !rounded-button`}>
-                            {riskCategory} Risk
-                        </Badge>
+                        </div>
+                        <div>
+                            <Button
+                                className="h-7.5 px-4 py-1 mr-3 bg-[#31475E] hover:bg-[#31475E]/90 text-white !rounded-button whitespace-nowrap cursor-pointer"
+                                onClick={() => window.history.back()}
+                            >
+                                <i className="fas fa-arrow-left mr-2"></i> Back
+                            </Button>
+                            <Button
+                                className="bg-[#FF8C00] h-7.5 px-4 py-1 mr-3 hover:bg !rounded-button whitespace-nowrap cursor-pointer"
+                                onClick={() => {
+                                    try {
+                                        const pdfSection = document.getElementById('pdfsection');
+                                        if (!pdfSection) {
+                                            throw new Error("PDF section not found");
+                                        }
+                                        html2canvas(pdfSection, {
+                                            scale: 2, // Increase resolution
+                                            useCORS: true, // Enable cross-origin resource sharing
+                                        }).then((canvas) => {
+                                            const imgData = canvas.toDataURL('image/png');
+                                            const pdf = new jsPDF('p', 'mm', 'a4');
+                                            const pdfWidth = pdf.internal.pageSize.getWidth();
+                                            const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+                                            pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+                                            pdf.save('profile.pdf');
+                                        });
+                                    } catch (error) {
+                                        console.error("Error generating PDF:", error);
+                                    }
+                                }}>
+                                <i className="fas fa-download mr-2"> </i>Download as PDF
+                            </Button>
+                            <Badge className={`text-sm py-1 px-4 ${getRiskBadgeStyle(riskCategory)} !rounded-button`}>
+                                {riskCategory} Risk
+                            </Badge>
                         </div>
                     </div>
 
@@ -272,9 +275,9 @@ const Profile: React.FC = () => {
                 </div>
 
                 {/* Main Content Section */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <div className="grid grid-cols-1 lg:grid-cols-5 gap-2 mb-8">
                     {/* Analysis Column */}
-                    <div className="lg:col-span-2">
+                    <div className="lg:col-span-3">
                         <Card className="p-6 bg-[#F4F0EF] border-none shadow-sm h-full">
                             <h2 className="text-xl font-semibold mb-4">Risk Analysis</h2>
                             <div className="space-y-4">
@@ -286,10 +289,10 @@ const Profile: React.FC = () => {
                     </div>
 
                     {/* Radar Chart Column */}
-                    <div>
-                        <Card className="p-6 bg-[#F4F0EF] border-none shadow-sm h-full">
-                            <h2 className="text-xl font-semibold mb-4">Parameter Visualization</h2>
-                            <div id="radar-chart" className="w-full h-[350px]"></div>
+                    <div className='lg:col-span-2'>
+                        <Card className="p-4 bg-[#F4F0EF] border-none shadow-sm h-full">
+                            <h2 className="text-xl font-semibold">Parameter Visualization</h2>
+                            <div id="radar-chart" className="w-full h-[390px]"></div>
                         </Card>
                     </div>
                 </div>
@@ -344,13 +347,12 @@ const Profile: React.FC = () => {
                                         className="flex items-center p-3 rounded-lg hover:bg-[#FFF0E5] transition-colors cursor-pointer"
                                     >
                                         <div
-                                            className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 ${
-                                                factor.status === "Critical"
+                                            className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 ${factor.status === "Critical"
                                                     ? "bg-[#FF8C00]/10 text-[#FF8C00]"
                                                     : factor.status === "High Risk"
-                                                    ? "bg-[#EBA44E]/10 text-[#EBA44E]"
-                                                    : "bg-[#02AB82]/10 text-[#02AB82]"
-                                            }`}
+                                                        ? "bg-[#EBA44E]/10 text-[#EBA44E]"
+                                                        : "bg-[#02AB82]/10 text-[#02AB82]"
+                                                }`}
                                         >
                                             <i className={`fas ${factor.icon}`}></i>
                                         </div>
@@ -359,13 +361,12 @@ const Profile: React.FC = () => {
                                             <div className="flex items-center">
                                                 <span className="text-sm text-gray-600 mr-2">{factor.value}</span>
                                                 <Badge
-                                                    className={`text-xs ${
-                                                        factor.status === "Critical"
+                                                    className={`text-xs ${factor.status === "Critical"
                                                             ? "bg-[#FF8C00]/20 text-[#FF8C00]"
                                                             : factor.status === "High Risk"
-                                                            ? "bg-[#EBA44E]/20 text-[#EBA44E]"
-                                                            : "bg-[#02AB82]/20 text-[#02AB82]"
-                                                    } !rounded-button whitespace-nowrap`}
+                                                                ? "bg-[#EBA44E]/20 text-[#EBA44E]"
+                                                                : "bg-[#02AB82]/20 text-[#02AB82]"
+                                                        } !rounded-button whitespace-nowrap`}
                                                 >
                                                     {factor.status}
                                                 </Badge>
@@ -385,13 +386,13 @@ const Profile: React.FC = () => {
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {prediction.analize.recommendations.map((rec, index) => (
+                        { prediction.analize.recommendations&&prediction.analize.recommendations.map((rec, index) => (
                             <div key={index} className="bg-white rounded-lg p-4 shadow-sm border border-[#EDEBE9]">
-                                <div className="flex items-start">
-                                    <div  className="w-20 h-10 rounded-full bg-[#FFF0E5] flex items-center justify-center mr-3 ">
+                                <div className="grid grid-cols-12">
+                                    <div className="col-span-1 w-10 h-10 rounded-full bg-[#FFF0E5] flex items-center justify-center">
                                         <i className={`fas ${rec.icon} text-[#FF8C00]`}></i>
                                     </div>
-                                    <div>
+                                    <div className='col-span-11' >                                      
                                         <h3 className="font-semibold mb-1">{rec.title}</h3>
                                         <p className="text-sm text-gray-600 mb-3">{rec.description}</p>
                                         <Button variant="outline" className="text-xs px-3 py-1 h-auto !rounded-button whitespace-nowrap cursor-pointer">

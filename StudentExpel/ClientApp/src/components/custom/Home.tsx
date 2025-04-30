@@ -2,32 +2,37 @@ import React, { useState } from 'react';
 import { Card } from "@/components/ui/card";
 import PredictionModal from "@/components/custom/PredictionModal";
 import FileUpload from "@/components/custom/FileUpload";
+import usePredictionStore from "../../stores/predictionStore";
 
 const Home: React.FC = () => {
-    const [predictions, setPredictions] = useState<Prediction[]>([]);
+    const predictions = usePredictionStore((state) => state.predictions);
+    const setPredictions = usePredictionStore((state) => state.setPredictions);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [file, setFile] = useState<File | null>(null);
-    
+    const [file,setFile] = useState<File | null>(null);
+
+    React.useEffect(() => {
+      setIsModalOpen(predictions.length > 0);
+       
+    }, [predictions]);
     const handlePredictions = (data: Prediction[]) => {
         setPredictions(data);
-        setIsModalOpen(true);
     };
-
+    
     return (
-        <Card className="p-6 max-w-4xl mx-auto mt-10 text-center space-y-6">
-            <h1 className="text-2xl font-bold">Student Expel Prediction</h1>
-            <FileUpload onUpload={handlePredictions} setFile={setFile} />
-            {isModalOpen && file && (
+        <>
+        <Card className="p-6 max-h-45 max-w-4xl mx-auto mt-4 text-center space-y-2">
+            <h1 className="text-xl m-0 p-0 font-bold">Student Expel Prediction</h1>
+            <FileUpload onUpload={handlePredictions} setFile={setFile} />           
+        </Card>
+        {isModalOpen && (
                 <PredictionModal
                     predictions={predictions}
-                    file={file}
                     onClose={() => {
                         setIsModalOpen(false);
-                        setPredictions([]);
                     }}
                 />
             )}
-        </Card>
+        </>
     );
 };
 

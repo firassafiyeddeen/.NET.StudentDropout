@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
+builder.Services.AddMemoryCache();
 builder.Services.AddServices(builder.Configuration);
 builder.Services.AddPredictionEnginePool<MLStudentExpel.ModelInput, MLStudentExpel.ModelOutput>()
     .FromFile("MLStudentExpel.mlnet");
@@ -25,7 +25,6 @@ if (!app.Environment.IsDevelopment()) app.UseHsts();
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
-
 app.UseMiddleware<GlobalExceptionHandler>();
 app.MapGroup("/api")
     .MapMlEndpoints();
