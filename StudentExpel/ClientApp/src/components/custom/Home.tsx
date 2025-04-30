@@ -8,7 +8,7 @@ const Home: React.FC = () => {
     const predictions = usePredictionStore((state) => state.predictions);
     const setPredictions = usePredictionStore((state) => state.setPredictions);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [file,setFile] = useState<File | null>(null);
+    const [,setFile] = useState<File | null>(null);
 
     React.useEffect(() => {
       setIsModalOpen(predictions.length > 0);

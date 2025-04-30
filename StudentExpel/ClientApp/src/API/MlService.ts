@@ -16,7 +16,7 @@ export default class MlService {
     }
 
     static async predictOne(predictions: Prediction[], id: number): Promise<Prediction> {
-        const prediction = predictions[id];
+        const prediction = predictions.find(pred => pred.studentInfo?.id === id);
         return await apiClient.post<Prediction>(`/api/ml/predictOne`, prediction, {
             headers: { 'Content-Type': 'application/json'},
         }).then(res => res.data);

@@ -1,6 +1,5 @@
 import React, { useRef, useState, type ChangeEvent } from 'react';
 import MlService from '../../API/MlService';
-import { Button } from '@/components/ui/button';
 import Loader from "@/components/custom/Loader";
 import { useFileStore } from "@/stores/fileStore.ts";
 
