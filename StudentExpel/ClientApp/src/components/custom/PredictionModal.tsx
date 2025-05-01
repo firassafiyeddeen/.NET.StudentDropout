@@ -66,7 +66,7 @@ const PredictionCard: React.FC<PredictionModalProps> = ({ predictions, onClose }
                                 <TableCell className="font-medium text-gray-800">{item.studentInfo?.studentID}</TableCell>
                                 <TableCell>{item.studentInfo?.firstName}</TableCell>
                                 <TableCell>{item.studentInfo?.lastName}</TableCell>
-                                <TableCell>{item.studentInfo?.dateOfBirth}</TableCell>
+                                <TableCell>{item.studentInfo?.dateOfBirth ? new Date(item.studentInfo.dateOfBirth).toLocaleDateString() : "N/A"}</TableCell>
                                 <TableCell className="text-center">
                                     <span
                                         className={`text-xs font-semibold px-2 py-1 rounded-full ${item.score[1] > 0.5
