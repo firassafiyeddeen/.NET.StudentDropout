@@ -50,20 +50,20 @@ const PredictionCard: React.FC<PredictionModalProps> = ({ predictions, onClose }
                 <Table>
                     <TableHeader>
                         <TableRow className="bg-gray-100 text-sm text-gray-700">
-                            <TableHead className="cursor-pointer w-40" onClick={() => handleSort("id")}>Id{sortConfig?.key === "id" && (sortConfig.direction === "asc" ? "▲" : "▼")}</TableHead>
+                            <TableHead className="cursor-pointer w-40" onClick={() => handleSort("studentID")}>Id{sortConfig?.key === "studentID" && (sortConfig.direction === "asc" ? "▲" : "▼")}</TableHead>
                             <TableHead className="cursor-pointer w-40" onClick={() => handleSort("firstName")}>
                                 First Name {sortConfig?.key === "firstName" && (sortConfig.direction === "asc" ? "▲" : "▼")}
                             </TableHead>
                             <TableHead className="cursor-pointer w-40" onClick={() => handleSort("lastName")}>Last Name  {sortConfig?.key === "lastName" && (sortConfig.direction === "asc" ? "▲" : "▼")} </TableHead>
                             <TableHead className="cursor-pointer w-40" onClick={() => handleSort("dateOfBirth")}>Date of Birth  {sortConfig?.key === "dateOfBirth" && (sortConfig.direction === "asc" ? "▲" : "▼")}</TableHead>
-                            <TableHead className="cursor-pointer w-40 text-center" onClick={() => handleSort("score")}>Expelled  {sortConfig?.key === "score" && (sortConfig.direction === "asc" ? "▲" : "▼")}</TableHead>
+                            <TableHead className="cursor-pointer w-40 text-center" onClick={() => handleSort("score")}>Drop-out  {sortConfig?.key === "score" && (sortConfig.direction === "asc" ? "▲" : "▼")}</TableHead>
                             <TableHead className="text-center">Actions</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
                         {currentPageData.map((item, idx) => (
                             <TableRow key={idx} className={idx % 2 === 0 ? "bg-white" : "bg-gray-50"}>
-                                <TableCell className="font-medium text-gray-800">{(item.studentInfo?.id??0)+1}</TableCell>
+                                <TableCell className="font-medium text-gray-800">{item.studentInfo?.studentID}</TableCell>
                                 <TableCell>{item.studentInfo?.firstName}</TableCell>
                                 <TableCell>{item.studentInfo?.lastName}</TableCell>
                                 <TableCell>{item.studentInfo?.dateOfBirth}</TableCell>

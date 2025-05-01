@@ -21,7 +21,7 @@ const Home: React.FC = () => {
     return (
         <>
         <Card className="p-6 max-h-45 max-w-4xl mx-auto mt-4 text-center space-y-2">
-            <h1 className="text-xl m-0 p-0 font-bold">Student Expel Prediction</h1>
+            <h1 className="text-xl m-0 p-0 font-bold">Student Drop-out Prediction</h1>
             <FileUpload onUpload={handlePredictions} setFile={setFile} />           
         </Card>
         {isModalOpen && (

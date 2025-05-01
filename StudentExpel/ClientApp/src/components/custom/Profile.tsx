@@ -17,7 +17,7 @@ const Profile: React.FC = () => {
     const { index } = Route.useParams();
     const [prediction, setPrediction] = useState<Prediction | null>(null);
     const [loading, setLoading] = useState(true);
-console.log(prediction, 'prediction')
+    console.log(prediction, 'prediction')
     const score = prediction?.score[1] ? prediction.score[1] * 100 : 0;
 
     const dropoutProbability = score.toFixed(2);
@@ -221,8 +221,7 @@ console.log(prediction, 'prediction')
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
                         <div>
                             <h1 className="text-3xl font-bold mb-2">{prediction?.studentInfo?.firstName} {prediction?.studentInfo?.lastName}</h1>
-
-                            <p className="text-gray-500 font-mono">ID: {prediction?.studentInfo?.id}</p>
+                            <p className="text-gray-500 font-mono">ID: {prediction?.studentInfo?.studentID}</p>
                         </div>
                         <div>
                             <Button
@@ -348,10 +347,10 @@ console.log(prediction, 'prediction')
                                     >
                                         <div
                                             className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 ${factor.status === "Critical"
-                                                    ? "bg-[#FF8C00]/10 text-[#FF8C00]"
-                                                    : factor.status === "High Risk"
-                                                        ? "bg-[#EBA44E]/10 text-[#EBA44E]"
-                                                        : "bg-[#02AB82]/10 text-[#02AB82]"
+                                                ? "bg-[#FF8C00]/10 text-[#FF8C00]"
+                                                : factor.status === "High Risk"
+                                                    ? "bg-[#EBA44E]/10 text-[#EBA44E]"
+                                                    : "bg-[#02AB82]/10 text-[#02AB82]"
                                                 }`}
                                         >
                                             <i className={`fas ${factor.icon}`}></i>
@@ -362,10 +361,10 @@ console.log(prediction, 'prediction')
                                                 <span className="text-sm text-gray-600 mr-2">{factor.value}</span>
                                                 <Badge
                                                     className={`text-xs ${factor.status === "Critical"
-                                                            ? "bg-[#FF8C00]/20 text-[#FF8C00]"
-                                                            : factor.status === "High Risk"
-                                                                ? "bg-[#EBA44E]/20 text-[#EBA44E]"
-                                                                : "bg-[#02AB82]/20 text-[#02AB82]"
+                                                        ? "bg-[#FF8C00]/20 text-[#FF8C00]"
+                                                        : factor.status === "High Risk"
+                                                            ? "bg-[#EBA44E]/20 text-[#EBA44E]"
+                                                            : "bg-[#02AB82]/20 text-[#02AB82]"
                                                         } !rounded-button whitespace-nowrap`}
                                                 >
                                                     {factor.status}
@@ -386,13 +385,13 @@ console.log(prediction, 'prediction')
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        { prediction.analize.recommendations&&prediction.analize.recommendations.map((rec, index) => (
+                        {prediction.analize.recommendations && prediction.analize.recommendations.map((rec, index) => (
                             <div key={index} className="bg-white rounded-lg p-4 shadow-sm border border-[#EDEBE9]">
                                 <div className="grid grid-cols-12">
                                     <div className="col-span-1 w-10 h-10 rounded-full bg-[#FFF0E5] flex items-center justify-center">
                                         <i className={`fas ${rec.icon} text-[#FF8C00]`}></i>
                                     </div>
-                                    <div className='col-span-11' >                                      
+                                    <div className='col-span-11' >
                                         <h3 className="font-semibold mb-1">{rec.title}</h3>
                                         <p className="text-sm text-gray-600 mb-3">{rec.description}</p>
                                         <Button variant="outline" className="text-xs px-3 py-1 h-auto !rounded-button whitespace-nowrap cursor-pointer">

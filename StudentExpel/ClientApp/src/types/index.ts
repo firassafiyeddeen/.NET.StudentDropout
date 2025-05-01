@@ -1,5 +1,6 @@
 ﻿interface StudentInfo {
     id: number;
+    studentID: string;
     firstName: string;
     lastName: string;
     dateOfBirth: string;

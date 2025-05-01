@@ -34,13 +34,13 @@ public static class MlEndpoints
             [FromServices] IMemoryCache cache,
             CancellationToken cancellationToken) =>
         {
-            var cacheKey = $"predict:{studentPrediction.StudentInfo.Id}";
+            var cacheKey = $"predict:{studentPrediction.StudentInfo.StudentID}";
             if (!cache.TryGetValue(cacheKey, out StudentPredictionResult result))
             {
                 result = await expelService.AnalizePredictionResult(studentPrediction, cancellationToken);
                 var options = new MemoryCacheEntryOptions
                 {
-                    AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5)
+                    AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(2)
                 };
 
                 cache.Set(cacheKey, result, options);
