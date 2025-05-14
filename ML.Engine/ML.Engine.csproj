@@ -12,7 +12,7 @@
   </ItemGroup>
   <ItemGroup Label="MLStudentExpel">
     <None Include="MLStudentExpel.mlnet">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
 </Project>

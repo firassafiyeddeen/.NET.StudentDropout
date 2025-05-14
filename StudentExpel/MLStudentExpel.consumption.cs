@@ -13,6 +13,22 @@ public partial class MLStudentExpel
     #region model input class
     public class ModelInput
     {
+        [LoadColumn(1)]
+        [ColumnName(@"Date of Birth")]
+        public string Date_of_Birth { get; set; }
+
+        [LoadColumn(2)]
+        [ColumnName(@"Age")]
+        public float Age { get; set; }
+
+        [LoadColumn(3)]
+        [ColumnName(@"Gender")]
+        public string Gender { get; set; }
+
+        [LoadColumn(4)]
+        [ColumnName(@"Ethnicity")]
+        public string Ethnicity { get; set; }
+
         [LoadColumn(5)]
         [ColumnName(@"Sexual Orientation")]
         public string Sexual_Orientation { get; set; }
@@ -40,6 +56,10 @@ public partial class MLStudentExpel
         [LoadColumn(11)]
         [ColumnName(@"Country (School)")]
         public string Country__School_ { get; set; }
+
+        [LoadColumn(12)]
+        [ColumnName(@"If Other, Specify")]
+        public string If_Other__Specify { get; set; }
 
         [LoadColumn(13)]
         [ColumnName(@"Current Program")]
@@ -209,6 +229,46 @@ public partial class MLStudentExpel
         [ColumnName(@"Dropping out")]
         public string Dropping_out { get; set; }
 
+        [LoadColumn(55)]
+        [ColumnName(@"Orientation High School Level")]
+        public string Orientation_High_School_Level { get; set; }
+
+        [LoadColumn(56)]
+        [ColumnName(@"Orientation University Level")]
+        public string Orientation_University_Level { get; set; }
+
+        [LoadColumn(57)]
+        [ColumnName(@"Program Satisfaction")]
+        public string Program_Satisfaction { get; set; }
+
+        [LoadColumn(58)]
+        [ColumnName(@"Content Satisfaction")]
+        public string Content_Satisfaction { get; set; }
+
+        [LoadColumn(59)]
+        [ColumnName(@"Studies-Job Relation")]
+        public string Studies_Job_Relation { get; set; }
+
+        [LoadColumn(60)]
+        [ColumnName(@"Personal Efforts")]
+        public string Personal_Efforts { get; set; }
+
+        [LoadColumn(61)]
+        [ColumnName(@"Tutorial Support")]
+        public string Tutorial_Support { get; set; }
+
+        [LoadColumn(62)]
+        [ColumnName(@"Parental Support")]
+        public float Parental_Support { get; set; }
+
+        [LoadColumn(63)]
+        [ColumnName(@"Thinking of Changing Major")]
+        public float Thinking_of_Changing_Major { get; set; }
+
+        [LoadColumn(64)]
+        [ColumnName(@"Thinking of Transferring Other Uni")]
+        public float Thinking_of_Transferring_Other_Uni { get; set; }
+
     }
 
     #endregion
@@ -219,6 +279,18 @@ public partial class MLStudentExpel
     #region model output class
     public class ModelOutput
     {
+        [ColumnName(@"Date of Birth")]
+        public float[] Date_of_Birth { get; set; }
+
+        [ColumnName(@"Age")]
+        public float Age { get; set; }
+
+        [ColumnName(@"Gender")]
+        public float[] Gender { get; set; }
+
+        [ColumnName(@"Ethnicity")]
+        public float[] Ethnicity { get; set; }
+
         [ColumnName(@"Sexual Orientation")]
         public float[] Sexual_Orientation { get; set; }
 
@@ -239,6 +311,9 @@ public partial class MLStudentExpel
 
         [ColumnName(@"Country (School)")]
         public float[] Country__School_ { get; set; }
+
+        [ColumnName(@"If Other, Specify")]
+        public float[] If_Other__Specify { get; set; }
 
         [ColumnName(@"Current Program")]
         public float[] Current_Program { get; set; }
@@ -365,6 +440,36 @@ public partial class MLStudentExpel
 
         [ColumnName(@"Dropping out")]
         public uint Dropping_out { get; set; }
+
+        [ColumnName(@"Orientation High School Level")]
+        public float[] Orientation_High_School_Level { get; set; }
+
+        [ColumnName(@"Orientation University Level")]
+        public float[] Orientation_University_Level { get; set; }
+
+        [ColumnName(@"Program Satisfaction")]
+        public float[] Program_Satisfaction { get; set; }
+
+        [ColumnName(@"Content Satisfaction")]
+        public float[] Content_Satisfaction { get; set; }
+
+        [ColumnName(@"Studies-Job Relation")]
+        public float[] Studies_Job_Relation { get; set; }
+
+        [ColumnName(@"Personal Efforts")]
+        public float[] Personal_Efforts { get; set; }
+
+        [ColumnName(@"Tutorial Support")]
+        public float[] Tutorial_Support { get; set; }
+
+        [ColumnName(@"Parental Support")]
+        public float Parental_Support { get; set; }
+
+        [ColumnName(@"Thinking of Changing Major")]
+        public float Thinking_of_Changing_Major { get; set; }
+
+        [ColumnName(@"Thinking of Transferring Other Uni")]
+        public float Thinking_of_Transferring_Other_Uni { get; set; }
 
         [ColumnName(@"Features")]
         public float[] Features { get; set; }
