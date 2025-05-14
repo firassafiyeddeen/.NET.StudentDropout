@@ -24,13 +24,13 @@ public class OpenAIService : IOpenAIService
         try
         {
             var json = JsonConvert.SerializeObject(student);
-            var fullPrompt = "Analyze the following student data and provide actionable recommendations for improvement.\r\n\r\nSpecifically:\r\n- Determine if a student is at risk of being expelled (based on: \"expelled\": \"YES\" or \"No\").\r\n- Consider the score array (e.g., [0.8633326, 0.1366674]) and convert values into readable percentages like \"86.33%\".\r\n- Base recommendations on average trends across all fields in the data.\r\n\r\nDo not show raw scores or system-level details.\r\n\r\nReturn ONLY a valid JSON object in the following format:\r\n\r\n{\r\n  \"analyzedText\": \"...\" // a clear summary of student risk and overall issues,\r\n  \"recommendations\": [\r\n    {\r\n      \"title\": \"...\", // short actionable title\r\n      \"description\": \"...\", // short recommendation\r\n      \"icon\": \"fa-...\" // use a suitable icon name from Tailwind CSS Font Awesome set\r\n    },\r\n    ...\r\n  ]\r\n}\r\n\r\nHere is the input JSON:\r\n" + json;
+            var fullPrompt = "Analyze the following student data and provide actionable recommendations for improvement.\r\n\r\nSpecifically:\r\n- Determine if a student is at risk of being droupout (based on: \"expelled\": \"YES\" or \"No\").\r\n- Consider the score array (e.g., [0.8633326, 0.1366674]) and convert values into readable percentages like \"86.33%\".\r\n- Base recommendations on average trends across all fields in the data.\r\n\r\nDo not show raw scores or system-level details.\r\n\r\nReturn ONLY a valid JSON object in the following format:\r\n\r\n{\r\n  \"analyzedText\": \"...\" // a clear summary of student risk and overall issues,\r\n  \"recommendations\": [\r\n    {\r\n      \"title\": \"...\", // short actionable title\r\n      \"description\": \"...\", // short recommendation\r\n      \"icon\": \"fa-...\" // use a suitable icon name from Tailwind CSS Font Awesome set\r\n    },\r\n    ...\r\n  ]\r\n}\r\n\r\nHere is the input JSON:\r\n" + json;
             var request = new
             {
                 model = "gpt-4.1-nano",
                 messages = new[]
                 {
-                    new { role = "system", content = "You are a helpful assistant. Always reply **only** with valid JSON in the specified format. Do not include explanations or extra text." },
+                    new { role = "system", content = "You are a helpful assistant.The word expel should never be used, its always about drop-out rate or probability or whatever, but never expel. Always reply **only** with valid JSON in the specified format. Do not include explanations or extra text." },
                     new { role = "user", content = fullPrompt }
     },
                 temperature = 0.7
