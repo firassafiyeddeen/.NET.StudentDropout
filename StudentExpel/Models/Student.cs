@@ -62,10 +62,19 @@ public sealed record Student
     public int SocialActivity { get; init; }
     public double AcademicPerformance { get; init; }
     public int ExtraCurricular { get; init; }
-    public string DroppingOut { get; init; }
-
     public double DistanceFromCampus { get; set; } = Math.Round(new Random().NextDouble() * (3.0 - 2) + 2, 2);
     public double MentalHealth { get; set; } = Math.Round(new Random().NextDouble() * (3.0 - 1.3) + 1.3, 2);
+    public string OrientationHighSchoolLevel { get; private set; }
+    public string OrientationUniversityLevel { get; private set; }
+    public string ProgramSatisfaction { get; private set; }
+    public string ContentSatisfaction { get; private set; }
+    public string StudiesJobRelation { get; private set; }
+    public string PersonalEfforts { get; private set; }
+    public bool TutorialSupport { get; private set; }
+    public bool ParentalSupport { get; private set; }
+    public bool ThinkingOfChangingMajor { get; private set; }
+    public bool ThinkingOfTransferringOtherUni { get; private set; }
+    public string DroppingOut { get; init; }
 
     public static Student FromCsv(string[] values, int index)
     {
@@ -125,7 +134,17 @@ public sealed record Student
             FamilyIncome = double.Parse(values[50]),
             SocialActivity = int.Parse(values[51]),
             AcademicPerformance = double.Parse(values[52]),
-            ExtraCurricular = int.Parse(values[53])
+            ExtraCurricular = int.Parse(values[53]),
+            OrientationHighSchoolLevel = values[54],
+            OrientationUniversityLevel = values[55],
+            ProgramSatisfaction = values[56],
+            ContentSatisfaction = values[57],
+            StudiesJobRelation = values[58],
+            PersonalEfforts = values[59],
+            TutorialSupport = values[60] == "1",
+            ParentalSupport = values[61] == "1",
+            ThinkingOfChangingMajor = values[62] == "1",
+            ThinkingOfTransferringOtherUni = values[63] == "1"
         };
     }
     public ModelInput ToModelInput()
@@ -179,7 +198,22 @@ public sealed record Student
             Family_Income = (float)this.FamilyIncome,
             Social_activity = (float)this.SocialActivity,
             Academic_Performance = (float)this.AcademicPerformance,
-            Extra_Curricular = (float)this.ExtraCurricular
+            Extra_Curricular = (float)this.ExtraCurricular,
+            Content_Satisfaction = this.ContentSatisfaction,
+            Age = this.Age,
+            Date_of_Birth = this.DateOfBirth.ToString(),
+            Ethnicity = this.Ethnicity,
+            Gender = this.Gender,
+            If_Other__Specify = this.IfOtherSpecify,
+            Orientation_High_School_Level = this.OrientationHighSchoolLevel,
+            Orientation_University_Level = this.OrientationUniversityLevel,
+            Program_Satisfaction = this.ProgramSatisfaction,
+            Studies_Job_Relation = this.StudiesJobRelation,
+            Personal_Efforts = this.PersonalEfforts,
+            Tutorial_Support = this.TutorialSupport ? "1" : "0",
+            Parental_Support = this.ParentalSupport ? 1.0f : 0.0f,
+            Thinking_of_Changing_Major = this.ThinkingOfChangingMajor ? 1.0f : 0.0f,
+            Thinking_of_Transferring_Other_Uni = this.ThinkingOfTransferringOtherUni ? 1.0f : 0.0f
         };
     }
 }

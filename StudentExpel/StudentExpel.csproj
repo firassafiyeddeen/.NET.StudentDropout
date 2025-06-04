@@ -32,6 +32,12 @@
     <None Update="dataset2.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="MLStudentExpel.mbconfig">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="MLStudentExpel.mlnet">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <_ContentIncludedByDefault Remove="Pages\Error.cshtml" />
