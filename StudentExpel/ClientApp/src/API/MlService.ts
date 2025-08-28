@@ -22,6 +22,13 @@ export default class MlService {
         }).then(res => res.data);
     }
 
+    static async GeneratePdf(predictionString: string): Promise<Blob> {
+        const prediction: PredictionWrapper = { predictionString };
+        return await apiClient.post(`/api/ml/generatePdf`, prediction, {
+            headers: { 'Content-Type': 'application/json' },
+            responseType: 'blob',
+        }).then(res => res.data);
+    }
 
     static async getTemplate(): Promise<any> {
         return await apiClient.get('/api/ml/template', {

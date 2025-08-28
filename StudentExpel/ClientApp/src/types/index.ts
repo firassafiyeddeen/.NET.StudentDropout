@@ -4,14 +4,13 @@
     firstName: string;
     lastName: string;
     dateOfBirth: string;
-    grades: number;
     attendance: number;
     familyIncome: number;
     socialActivity: number;
     academicPerformance:number;
+    academicSatisfaction: number;
+    universitySupport: number;
     gender: string;
-    extraCurricular: number;
-    previousPerformance: string;
     distanceFromCampus: string;
     mentalHealthStatus: string;
 }
@@ -23,6 +22,9 @@ interface Prediction {
     analize:LLMResponse;
 
 }
+interface PredictionWrapper {
+    predictionString:string;
+}
 interface LLMResponse {
     analyzedText: string;
     recommendations?: LLMRecomendation[];
@@ -33,8 +35,8 @@ interface LLMRecomendation{
     icon: string;
 }
 interface AverageStudent {
-    gpa: number;
-    extraCurricular: number;
+    academicSatisfaction: number;
+    universitySupport: number;
     familyIncome: number;
     attendance: number;
     academicPerformance: number;

@@ -1,10 +1,8 @@
 ﻿using Microsoft.Extensions.ML;
-using System.Linq.Expressions;
-using WebApp1.Extensions;
 using WebApp1.Helpers;
 using WebApp1.Models;
 using WebApp1.Services.Interfaces;
-using static MLStudentExpel;
+using static MLStudentExpelModel;
 
 namespace WebApp1.Services;
 
@@ -17,10 +15,10 @@ public sealed class ExpelService(PredictionEnginePool<ModelInput, ModelOutput> p
         var students = await CsvHelper.ReadAsync(file, cancellationToken);
         var avg = new AverageStudent
         {
+            AcademicSatisfaction = Math.Round(students.Average(x => x.AcademicSatisfaction), 2),
+            UniversitySupport = Math.Round(students.Average(x => x.UniversitySupport), 2),
             Attendance = Math.Round(students.Average(x => x.Attendance), 2),
-            ExtraCurricular = Math.Round(students.Average(x => x.ExtraCurricular), 2),
             FamilyIncome = Math.Round(students.Average(x => x.FamilyIncome), 2),
-            Gpa = Math.Round(students.Average(x => x.Grades), 2),
             SocialActivity = Math.Round(students.Average(x => x.SocialActivity), 2),
             AcademicPerformance = Math.Round(students.Average(x => x.AcademicPerformance), 2),
         };
@@ -30,7 +28,7 @@ public sealed class ExpelService(PredictionEnginePool<ModelInput, ModelOutput> p
                 var r = predictionEnginePool.Predict(s.ToModelInput());
                 return new StudentPredictionResult
                 {
-                    Expelled = r.PredictedLabel,
+                    Expelled = r.PredictedLabel > 0 ? "YES" : "NO",
                     Score = r.Score,
                     StudentInfo = s,
                     Avg = avg

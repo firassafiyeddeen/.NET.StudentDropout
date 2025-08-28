@@ -1,5 +1,8 @@
 ﻿using PdfSharpCore.Drawing;
 using PdfSharpCore.Pdf;
+using PuppeteerSharp;
+using PuppeteerSharp.Media;
+using System.Text.RegularExpressions;
 using WebApp1.Models;
 using WebApp1.Services.Interfaces;
 
@@ -7,6 +10,22 @@ namespace WebApp1.Services;
 
 public sealed class ReportService : IReportService
 {
+    // Pseudocode:
+    // - (Added) Inject IHttpContextAccessor for building absolute URL.
+    // - Implement GeneratePdfAsync:
+    //   1. Obtain current HttpRequest; throw if null.
+    //   2. Build base URL (scheme + host) and append /profile/1.
+    //   3. Ensure Chromium is downloaded via BrowserFetcher.
+    //   4. Launch headless browser (respect cancellation token).
+    //   5. Open new page and navigate to target URL waiting for network idle.
+    //   6. Serialize predictionString safely for JS context.
+    //   7. Execute window.SetJesonPrediction(serializedString).
+    //   8. Optional small delay to allow client-side rendering.
+    //   9. Generate PDF (PrintBackground = true) and copy to MemoryStream.
+    //   10. Return byte array.
+    // - Existing GenerateReportAsync retained (unchanged).
+    // - Helper methods unchanged.
+
     private const int LineHeight = 20;
     private const int Margin = 50;
     private const int ScoreXPosition = Margin + 400;
@@ -128,5 +147,45 @@ public sealed class ReportService : IReportService
         document.Save(stream, false);
         stream.Position = 0;
         return stream.ToArray();
+    }
+
+    public async Task<byte[]> GeneratePdfAsync(string predictionString, CancellationToken cancellationToken)
+    {
+        var baseUrl = $"http://nomoredropouts.eu-central-1.elasticbeanstalk.com";
+        var targetUrl = $"{baseUrl}/profile/1";
+
+        var browserFetcher = new BrowserFetcher();
+        await browserFetcher.DownloadAsync();
+
+        var launchOptions = new LaunchOptions
+        {
+            Headless = true,
+            Args = new[]
+            {
+                "--no-sandbox",
+                "--disable-setuid-sandbox"
+            }
+        };
+
+        await using var browser = await Puppeteer.LaunchAsync(launchOptions);
+        await using var page = await browser.NewPageAsync();
+
+        await page.GoToAsync(targetUrl, new NavigationOptions
+        {
+            WaitUntil = new[] { WaitUntilNavigation.Networkidle0 }
+        });
+
+        predictionString = Regex.Escape(predictionString);
+        await page.EvaluateExpressionAsync($"window.SetJsonPrediction(`{predictionString}`);");
+        await page.WaitForSelectorAsync("#pdfsection");
+
+        var pdfBytes = await page.PdfDataAsync(new PdfOptions
+        {
+            PrintBackground = true,
+            Format = PaperFormat.A4,
+            MarginOptions = new MarginOptions { Bottom = 20, Top = 20, Left = 35, Right = 35 }
+        });
+
+        return pdfBytes;
     }
 }

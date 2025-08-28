@@ -20,6 +20,7 @@
     <PackageReference Include="Microsoft.ML.LightGbm" Version="4.0.0" />
     <PackageReference Include="OpenAI" Version="2.1.0" />
     <PackageReference Include="PdfSharpCore" Version="1.3.65" />
+    <PackageReference Include="PuppeteerSharp" Version="20.2.2" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
   </ItemGroup>
   <ItemGroup>
@@ -32,10 +33,10 @@
     <None Update="dataset2.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="MLStudentExpel.mbconfig">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    <None Update="MLStudentExpelModel.mbconfig">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="MLStudentExpel.mlnet">
+    <None Update="MLStudentExpelModel.mlnet">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>

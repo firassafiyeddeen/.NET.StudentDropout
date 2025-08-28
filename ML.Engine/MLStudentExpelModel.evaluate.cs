@@ -6,9 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace MLStudentExpel_WebApi2
+namespace ML_Engine
 {
-    public partial class MLStudentExpel
+    public partial class MLStudentExpelModel
     {
         /// <summary>
         /// Permutation feature importance (PFI) is a technique to determine the importance 
@@ -41,13 +41,13 @@ namespace MLStudentExpel_WebApi2
 
             var featureImportanceMetrics =
                  permutationFeatureImportance
-                 .Select((kvp) => new { kvp.Key, kvp.Value.MicroAccuracy })
-                 .OrderByDescending(myFeatures => Math.Abs(myFeatures.MicroAccuracy.Mean));
+                 .Select((kvp) => new { kvp.Key, kvp.Value.MacroAccuracy })
+                 .OrderByDescending(myFeatures => Math.Abs(myFeatures.MacroAccuracy.Mean));
 
             var featurePFI = new List<Tuple<string, double>>();
             foreach (var feature in featureImportanceMetrics)
             {
-                var pfiValue = Math.Abs(feature.MicroAccuracy.Mean);
+                var pfiValue = Math.Abs(feature.MacroAccuracy.Mean);
                 featurePFI.Add(new Tuple<string, double>(feature.Key, pfiValue));
             }
 

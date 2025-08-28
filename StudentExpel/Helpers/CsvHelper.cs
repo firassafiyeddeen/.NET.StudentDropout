@@ -21,6 +21,7 @@ public static class CsvHelper
                 throw new InvalidOperationException("The CSV file is empty.");
             var pattern = ",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)";
             var columns = Regex.Split(headerLine, pattern);
+            columns = columns.Select(x => x.Replace("_", " ")).ToArray();
             ValidateColumnCount(columns);
             ValidateColumnNames(columns);
         }

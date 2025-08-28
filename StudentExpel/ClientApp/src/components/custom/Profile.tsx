@@ -1,24 +1,25 @@
-﻿import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import * as echarts from 'echarts';
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas-pro';
 import { Route } from "@/routes/profile/$index.tsx";
 import MlService from "@/API/MlService.ts";
 import usePredictionStore from '@/stores/predictionStore';
 
 const Profile: React.FC = () => {
     const predictions = usePredictionStore(state => state.predictions);
-
+ 
     const { index } = Route.useParams();
     const [prediction, setPrediction] = useState<Prediction | null>(null);
+    const [stringifyPrediction, setStringifyPrediction] = useState('');
     const [loading, setLoading] = useState(true);
+    const [loadingPdf, setLoadingPdf] = useState(false);
+    
     console.log(prediction, 'prediction')
-    const score = prediction?.score[1] ? prediction.score[1] * 100 : 0;
+    const score = prediction?.score[0] ? prediction.score[0] * 100 : 0;
 
     const dropoutProbability = score.toFixed(2);
 
@@ -30,7 +31,8 @@ const Profile: React.FC = () => {
             setLoading(true);
             const response = await MlService.predictOne(predictions, +index);
             setPrediction(response);
-
+            setStringifyPrediction(JSON.stringify(response, null, 2));
+            console.log(stringifyPrediction, 'stringifyPrediction');
 
         } catch (err) {
             console.error('Prediction fetch failed', err);
@@ -38,7 +40,21 @@ const Profile: React.FC = () => {
             setLoading(false);
         }
     }, [predictions, index]);
-
+    useEffect(() => {
+        // Expose a global function to set prediction from JSON
+        (window as any).SetJsonPrediction = (json: string) => {
+            try {
+                const obj = JSON.parse(json);
+                setPrediction(obj);
+            } catch (err) {
+                console.error('Invalid prediction JSON', err);
+            }
+        };
+        // Cleanup global function on unmount
+        return () => {
+            delete (window as any).SetJsonPrediction;
+        };
+    }, []);
     const initRadarChart = useCallback(() => {
         const chartDom = document.getElementById('radar-chart');
         if (!chartDom || !prediction) return;
@@ -48,12 +64,12 @@ const Profile: React.FC = () => {
             animation: true,
             radar: {
                 indicator: [
-                    { name: 'GPA', max: 4 },
+                    { name: 'Academic Satisfaction', max: 9 },
                     { name: 'Attendance', max: 100 },
-                    { name: 'Family Income', max: 3 },
-                    { name: 'Social Activity', max: 10 },
+                    { name: 'Financial Income', max: 3 },
+                    { name: 'Social Activity', max: 13 },
                     { name: 'Academic Performance', max: 5 },
-                    { name: 'Extra Curricular', max: 5 },
+                    { name: 'University Support', max: 18 },
                 ],
                 splitArea: {
                     areaStyle: {
@@ -70,12 +86,12 @@ const Profile: React.FC = () => {
                     data: [
                         {
                             value: [
-                                prediction.studentInfo?.grades || 0,
+                                prediction.studentInfo?.academicSatisfaction || 0,
                                 prediction.studentInfo?.attendance! * 100 || 0,
                                 getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) || 0,
                                 prediction.studentInfo?.socialActivity || 0,
                                 prediction.studentInfo?.academicPerformance || 0,
-                                prediction.studentInfo?.extraCurricular || 0
+                                prediction.studentInfo?.universitySupport || 0
                             ],
                             name: 'Student Parameters',
                             areaStyle: { color: 'rgba(255,140,0,0.3)' },
@@ -84,12 +100,13 @@ const Profile: React.FC = () => {
                         },
                         {
                             value: [
-                                prediction.avg.gpa,
+                                prediction.avg.academicSatisfaction,
                                 prediction.avg.attendance * 100,
                                 getFamilyIncomeLevel(prediction.avg.familyIncome),
                                 prediction.avg.socialActivity,
                                 prediction.avg.academicPerformance,
-                                prediction.avg.extraCurricular
+                                prediction.avg.universitySupport
+                                
                             ],
                             name: 'Average Student',
                             lineStyle: { color: '#02AB82', width: 1, type: 'dashed' },
@@ -153,10 +170,10 @@ const Profile: React.FC = () => {
     // Critical factors
     const criticalFactors = [
         {
-            name: "GPA",
-            value: `${prediction.studentInfo?.grades || 1}/4.0`,
-            status: prediction.studentInfo?.grades && prediction.studentInfo.grades < 2 ? "Critical" :
-                (prediction.studentInfo?.grades ?? 0) < 3 ? "High Risk" : "Low",
+            name: "Academic Satisfaction",
+            value: `${(Number(((prediction.studentInfo?.academicPerformance || 0.1) / 9).toFixed(2)) * 100).toFixed(2)}%`,
+            status: prediction.studentInfo?.academicPerformance && prediction.studentInfo.academicPerformance < 3 ? "Critical" :
+                (prediction.studentInfo?.academicPerformance ?? 0) <= 6 ? "High Risk" : "Low",
             icon: "fa-graduation-cap"
         },
         {
@@ -167,7 +184,7 @@ const Profile: React.FC = () => {
             icon: "fa-calendar-check"
         },
         {
-            name: "Family Income",
+            name: "Financial Income",
             value: getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 1 ? 'Low' :
                 getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 2 ? 'Medium' :
                     getFamilyIncomeLevel(prediction.studentInfo?.familyIncome) === 3 ? 'High' : '0/3',
@@ -190,11 +207,11 @@ const Profile: React.FC = () => {
             icon: "fa-chart-bar"
         },
         {
-            name: "Extra Curricular",
-            value: prediction.studentInfo?.extraCurricular ? `${prediction.studentInfo.extraCurricular}/5` : '0/5',
-            status: prediction.studentInfo?.extraCurricular && prediction.studentInfo.extraCurricular < 2 ? "Critical" :
-                (prediction.studentInfo?.extraCurricular ?? 0) < 4 ? "High Risk" : "Low",
-            icon: "fa-futbol"
+            name: "University Support",
+            value: `${(Number(((prediction.studentInfo?.universitySupport || 1)/18).toFixed(2)) * 100).toFixed(2)}%`,
+            status: prediction.studentInfo?.universitySupport && prediction.studentInfo.universitySupport < 6 ? "Critical" :
+                (prediction.studentInfo?.universitySupport ?? 0) < 12 ? "High Risk" : "Low",
+            icon: "fa-building-columns"
         },
     ];
 
@@ -225,35 +242,38 @@ const Profile: React.FC = () => {
                         </div>
                         <div>
                             <Button
-                                className="h-7.5 px-4 py-1 mr-3 bg-[#31475E] hover:bg-[#31475E]/90 text-white !rounded-button whitespace-nowrap cursor-pointer"
+                                className="h-7.5 px-4 py-1 mr-3 bg-[#31475E] hover:bg-[#31475E]/90 text-white !rounded-button whitespace-nowrap cursor-pointer print:hidden"
                                 onClick={() => window.history.back()}
                             >
                                 <i className="fas fa-arrow-left mr-2"></i> Back
                             </Button>
                             <Button
-                                className="bg-[#FF8C00] h-7.5 px-4 py-1 mr-3 hover:bg !rounded-button whitespace-nowrap cursor-pointer"
-                                onClick={() => {
+                                className={`bg-[#FF8C00] h-7.5 px-4 py-1 mr-3 hover:bg !rounded-button whitespace-nowrap cursor-pointer print:hidden`}
+                                disabled={loadingPdf}
+                                onClick={async () => {
+                                    setLoadingPdf(true);
                                     try {
-                                        const pdfSection = document.getElementById('pdfsection');
-                                        if (!pdfSection) {
-                                            throw new Error("PDF section not found");
-                                        }
-                                        html2canvas(pdfSection, {
-                                            scale: 2, // Increase resolution
-                                            useCORS: true, // Enable cross-origin resource sharing
-                                        }).then((canvas) => {
-                                            const imgData = canvas.toDataURL('image/png');
-                                            const pdf = new jsPDF('p', 'mm', 'a4');
-                                            const pdfWidth = pdf.internal.pageSize.getWidth();
-                                            const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-                                            pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-                                            pdf.save('profile.pdf');
-                                        });
+                                        const pdfBlob = await MlService.GeneratePdf(stringifyPrediction);
+                                        const url = window.URL.createObjectURL(pdfBlob);
+                                        const link = document.createElement('a');
+                                        link.href = url;
+                                        link.setAttribute('download', `Student_${prediction?.studentInfo?.studentID || 'Report'}.pdf`);
+                                        document.body.appendChild(link);
+                                        link.click();
+                                        link.parentNode?.removeChild(link);
+                                        window.URL.revokeObjectURL(url);
                                     } catch (error) {
                                         console.error("Error generating PDF:", error);
+                                    } finally {
+                                        setLoadingPdf(false);
                                     }
                                 }}>
-                                <i className="fas fa-download mr-2"> </i>Download as PDF
+                                {loadingPdf ? (
+                                     <i className="fas fa-spinner fa-spin mr-2"></i>
+                                ) : (
+                                    <i className="fas fa-download mr-2"></i>
+                                )}
+                                Download as PDF
                             </Button>
                             <Badge className={`text-sm py-1 px-4 ${getRiskBadgeStyle(riskCategory)} !rounded-button`}>
                                 {riskCategory} Risk
@@ -276,7 +296,7 @@ const Profile: React.FC = () => {
                 {/* Main Content Section */}
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-2 mb-8">
                     {/* Analysis Column */}
-                    <div className="lg:col-span-3">
+                    <div className="lg:col-span-3" style={{ pageBreakAfter: 'always' }}>
                         <Card className="p-6 bg-[#F4F0EF] border-none shadow-sm h-full">
                             <h2 className="text-xl font-semibold mb-4">Risk Analysis</h2>
                             <div className="space-y-4">
@@ -288,7 +308,7 @@ const Profile: React.FC = () => {
                     </div>
 
                     {/* Radar Chart Column */}
-                    <div className='lg:col-span-2'>
+                    <div className='lg:col-span-2' style={{ pageBreakAfter: 'always' }}>
                         <Card className="p-4 bg-[#F4F0EF] border-none shadow-sm h-full">
                             <h2 className="text-xl font-semibold">Parameter Visualization</h2>
                             <div id="radar-chart" className="w-full h-[390px]"></div>
@@ -297,7 +317,7 @@ const Profile: React.FC = () => {
                 </div>
 
                 {/* Critical Factors Section */}
-                <div className="mb-8">
+                <div className="mb-8" style={{ pageBreakAfter: 'always' }}>
                     <Card className="p-6 bg-white border border-[#EDEBE9] shadow-sm">
                         <h2 className="text-xl font-semibold mb-4">Top Critical Factors</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -330,7 +350,7 @@ const Profile: React.FC = () => {
                     </Card>
                 </div>
                 {/* Top Factors by StudentSection */}
-                <div className="mb-8">
+                <div className="mb-8" style={{ pageBreakAfter: 'always' }}>
                     <Card className="p-6 bg-white border border-[#EDEBE9] shadow-sm">
                         <h2 className="text-xl font-semibold mb-4">Top Factors by Student</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -378,7 +398,7 @@ const Profile: React.FC = () => {
                 </div>
 
                 {/* Recommendations Section */}
-                <Card className="p-6 bg-[#F4F0EF] border-none shadow-sm mb-8">
+                <Card className="p-6 bg-[#F4F0EF] border-none shadow-sm mb-8" style={{ pageBreakAfter: 'always' }}>
                     <h2 className="text-xl font-semibold mb-4">Recommendations</h2>
                     <p className="mb-6">
                         Based on the student's profile following interventions are recommended:
@@ -394,7 +414,7 @@ const Profile: React.FC = () => {
                                     <div className='col-span-11' >
                                         <h3 className="font-semibold mb-1">{rec.title}</h3>
                                         <p className="text-sm text-gray-600 mb-3">{rec.description}</p>
-                                        <Button variant="outline" className="text-xs px-3 py-1 h-auto !rounded-button whitespace-nowrap cursor-pointer">
+                                        <Button variant="outline" className="text-xs px-3 py-1 h-auto !rounded-button whitespace-nowrap cursor-pointer print:hidden">
                                             Implement <i className="fas fa-arrow-right ml-1"></i>
                                         </Button>
                                     </div>
@@ -403,7 +423,7 @@ const Profile: React.FC = () => {
                         ))}
                     </div>
 
-                    <div className="mt-6 bg-white rounded-lg p-4 border border-[#EDEBE9]">
+                    <div className="mt-6 bg-white rounded-lg p-4 border border-[#EDEBE9] print:hidden">
                         <h3 className="font-semibold mb-2">Support Team Assignment</h3>
                         <div className="flex flex-wrap gap-3">
                             <Button className="bg-[#31475E] hover:bg-[#31475E]/90 !rounded-button whitespace-nowrap cursor-pointer">
@@ -423,7 +443,7 @@ const Profile: React.FC = () => {
                 <Card className="p-6 bg-white border border-[#EDEBE9] shadow-sm">
                     <div className="flex justify-between items-center mb-4">
                         <h2 className="text-xl font-semibold">Intervention History</h2>
-                        <Button className="bg-[#31475E] hover:bg-[#31475E]/90 !rounded-button whitespace-nowrap cursor-pointer">
+                        <Button className="bg-[#31475E] hover:bg-[#31475E]/90 !rounded-button whitespace-nowrap cursor-pointer print:hidden">
                             <i className="fas fa-plus mr-2"></i> Add New Action
                         </Button>
                     </div>

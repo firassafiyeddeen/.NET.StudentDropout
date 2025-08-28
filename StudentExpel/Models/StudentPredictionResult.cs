@@ -12,6 +12,10 @@ public sealed class StudentPredictionResult
     public LLMResponse? Analize { get; set; }
 
 }
+public sealed class StudentPredictionResultWrapper
+{
+    public string PredictionString { get; set; }
+}
 
 public class LLMResponse
 {
@@ -28,8 +32,8 @@ public class LLMRecomendation
 
 public class AverageStudent
 {
-    public double Gpa { get; set; }
-    public double ExtraCurricular { get; set; }
+    public double AcademicSatisfaction { get; set; }
+    public double UniversitySupport { get; set; }
     public double FamilyIncome { get; set; }
     public double Attendance { get; set; }
     public double SocialActivity { get; set; }

@@ -31,8 +31,8 @@ const PredictionCard: React.FC<PredictionModalProps> = ({ predictions, onClose }
             let bValue = b.studentInfo?.[key as keyof StudentInfo] || "";
 
             if (key === "score") {
-                aValue = a.score[1] || 0;
-                bValue = b.score[1] || 0;
+                aValue = a.score[0] || 0;
+                bValue = b.score[0] || 0;
             }
 
             if (aValue < bValue) return direction === "asc" ? -1 : 1;
@@ -69,14 +69,14 @@ const PredictionCard: React.FC<PredictionModalProps> = ({ predictions, onClose }
                                 <TableCell>{item.studentInfo?.dateOfBirth ? new Date(item.studentInfo.dateOfBirth).toLocaleDateString() : "N/A"}</TableCell>
                                 <TableCell className="text-center">
                                     <span
-                                        className={`text-xs font-semibold px-2 py-1 rounded-full ${item.score[1] > 0.5
+                                        className={`text-xs font-semibold px-2 py-1 rounded-full ${item.score[0] > 0.5
                                                 ? "bg-red-100 text-red-600"
-                                                : item.score[1] > 0.2
+                                                : item.score[0] > 0.2
                                                     ? "bg-yellow-100 text-yellow-700"
                                                     : "bg-green-100 text-green-700"
                                             }`}
                                     >
-                                        {(item.score[1] * 100).toFixed(2)}%
+                                        {(item.score[0] * 100).toFixed(2)}%
                                     </span>
                                 </TableCell>
                                 <TableCell className="text-center">

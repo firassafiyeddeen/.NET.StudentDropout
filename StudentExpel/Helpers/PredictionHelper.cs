@@ -1,6 +1,6 @@
 ﻿using Microsoft.ML;
 using WebApp1.Models;
-using static MLStudentExpel;
+using static MLStudentExpelModel;
 
 namespace WebApp1.Helpers;
 

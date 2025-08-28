@@ -58,6 +58,15 @@ public static class MlEndpoints
             return Results.File(result, "application/pdf", "report.pdf");
         }).DisableAntiforgery();
 
+        ml.MapPost("generatePdf", async (
+            StudentPredictionResultWrapper request,
+            [FromServices] IReportService reportService,
+            CancellationToken cancellationToken) =>
+        {
+            var result = await reportService.GeneratePdfAsync(request.PredictionString, cancellationToken);
+            return Results.File(result, "application/pdf", "report.pdf");
+        });
+
         return routeBuilder;
     }
 }

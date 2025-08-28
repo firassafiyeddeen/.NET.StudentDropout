@@ -10,8 +10,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddMemoryCache();
 builder.Services.AddServices(builder.Configuration);
-builder.Services.AddPredictionEnginePool<MLStudentExpel.ModelInput, MLStudentExpel.ModelOutput>()
-    .FromFile("MLStudentExpel.mlnet");
+builder.Services.AddPredictionEnginePool<MLStudentExpelModel.ModelInput, MLStudentExpelModel.ModelOutput>()
+    .FromFile("MLStudentExpelModel.mlnet");
 builder.Services.Configure<OpenAISettings>(
     builder.Configuration.GetSection("OpenAI"));
 
