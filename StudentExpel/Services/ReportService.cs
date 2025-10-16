@@ -154,16 +154,17 @@ public sealed class ReportService : IReportService
         var baseUrl = $"http://nomoredropouts.eu-central-1.elasticbeanstalk.com";
         var targetUrl = $"{baseUrl}/profile/1";
 
-        var browserFetcher = new BrowserFetcher();
-        await browserFetcher.DownloadAsync();
-
         var launchOptions = new LaunchOptions
         {
             Headless = true,
+            ExecutablePath = "/opt/chrome-linux/chrome",
             Args = new[]
             {
                 "--no-sandbox",
-                "--disable-setuid-sandbox"
+                "--disable-setuid-sandbox",
+                "--disable-dev-shm-usage",
+                "--disable-gpu",
+                "--single-process"
             }
         };
 
